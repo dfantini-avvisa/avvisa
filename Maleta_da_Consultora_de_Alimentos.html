@@ -1,0 +1,4041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>App Maleta Lite · Maleta da Consultora de Alimentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636e;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic & status washes */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-ink: #7a4900;
+      --surface-tint-ok: #ebf6ef;
+      --surface-tint-warn: #fdf4e6;
+      --surface-tint-alert: #fbeceb;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Brand emblem palette choices */
+      --brand-teal: #0f7c8a;
+      --brand-green: #2e7d4f;
+      --brand-indigo: #3f468a;
+      --brand-amber: #9c5700;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --nav-lift: 0 -2px 14px rgb(27 43 51 / 0.07);
+      --focus-ring: 0 0 0 3px rgb(15 124 138 / 0.28);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+      --nav-height: 4.5rem;
+      --touch-min: 2.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    p { margin: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--surface-container-low);
+      border-top: var(--top-bar);
+      padding-bottom: calc(var(--nav-height) + var(--space-xl));
+    }
+
+    .app-header {
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: var(--card-border);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .header-profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .header-profile-pill:hover {
+      background: var(--surface-container);
+    }
+
+    /* Main Content Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      max-width: 840px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    .view-enter {
+      animation: fadeUp var(--dur-short) var(--ease-out) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography helpers */
+    .title-display {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .title-section {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+
+    .title-card {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+
+    .lede {
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Vitals Cards & Status Accent Bars */
+    .card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .callout-info {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .callout-warn {
+      background: var(--surface-tint-warn);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--warning);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--warning-ink);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-tint-ok);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="warn"] {
+      background: var(--surface-tint-warn);
+      color: var(--warning-ink);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--surface-tint-alert);
+      color: var(--error);
+    }
+
+    .chip[data-status="neutral"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-subtle:hover { background: var(--surface-container); }
+
+    .btn-danger {
+      background: var(--surface-tint-alert);
+      color: var(--error);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-danger:hover { background: var(--error); color: var(--on-error); }
+
+    .btn-sm {
+      min-height: 2.35rem;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-link {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: var(--touch-min);
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-link:hover { text-decoration-thickness: 2px; }
+
+    /* Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .flow-step-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Action Row Card */
+    .action-tile {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      box-shadow: var(--card-lift);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .action-tile:hover {
+      background: var(--surface-container-low);
+      transform: translateY(-1px);
+    }
+
+    .action-tile[data-variant="pro"] {
+      border-left-color: var(--data-4);
+    }
+
+    .action-tile-main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .icon-circle {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-circle[data-variant="pro"] {
+      background: var(--surface-container);
+      color: var(--data-4);
+    }
+
+    .icon-circle[data-variant="warn"] {
+      background: var(--surface-tint-warn);
+      color: var(--warning-ink);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea {
+      min-height: 5.5rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 2.35rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Checklist C / NC / NA segmented controls */
+    .checklist-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+    }
+
+    .checklist-item[data-answer="C"] { border-left-color: var(--tertiary); }
+    .checklist-item[data-answer="NC"] { border-left-color: var(--error); }
+    .checklist-item[data-answer="NA"] { border-left-color: var(--outline); }
+
+    .checklist-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .checklist-item-text {
+      flex: 1 1 260px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .item-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .cna-group {
+      display: inline-flex;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .cna-btn {
+      min-width: 3.1rem;
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .cna-btn:hover { background: var(--surface-container-low); }
+
+    .cna-btn.is-selected[data-val="C"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .cna-btn.is-selected[data-val="NC"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .cna-btn.is-selected[data-val="NA"] {
+      background: var(--on-surface-variant);
+      color: var(--on-primary);
+      border-color: var(--on-surface-variant);
+    }
+
+    .nc-drawer {
+      background: var(--surface-tint-alert);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Progress & Traffic Light Meter */
+    .meter-track {
+      position: relative;
+      height: 0.875rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--card-border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill[data-semaforo="verde"] { background: var(--tertiary); }
+    .meter-fill[data-semaforo="amarelo"] { background: var(--warning); }
+    .meter-fill[data-semaforo="vermelho"] { background: var(--error); }
+
+    .semaforo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .semaforo-pill {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .semaforo-pill.is-active[data-tone="verde"] {
+      background: var(--surface-tint-ok);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    .semaforo-pill.is-active[data-tone="amarelo"] {
+      background: var(--surface-tint-warn);
+      color: var(--warning-ink);
+      border-color: var(--warning);
+    }
+
+    .semaforo-pill.is-active[data-tone="vermelho"] {
+      background: var(--surface-tint-alert);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .data-table tr:last-child td { border-bottom: 0; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      min-height: var(--touch-min);
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--background);
+      border-top: var(--card-border);
+      box-shadow: var(--nav-lift);
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 840px;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 0 var(--space-xs);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: 0;
+      min-height: var(--touch-min);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2xs);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item:hover { color: var(--primary); }
+
+    .nav-item.is-active {
+      color: var(--primary);
+    }
+
+    .nav-item.is-active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 2.25rem;
+      height: 3px;
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      background: var(--primary);
+    }
+
+    /* Chart SVG container */
+    .chart-box {
+      width: 100%;
+      min-height: 220px;
+      padding: var(--space-sm) 0;
+    }
+
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+
+    /* Inline toast / feedback banner */
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner[data-tone="ok"] {
+      background: var(--surface-tint-ok);
+      color: var(--secondary);
+      border: 1px solid var(--tertiary);
+    }
+
+    .feedback-banner[data-tone="warn"] {
+      background: var(--surface-tint-warn);
+      color: var(--warning-ink);
+      border: 1px solid var(--warning);
+    }
+
+    .feedback-banner[data-tone="alert"] {
+      background: var(--surface-tint-alert);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--outline-variant);
+      border: 0;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Logo swatches */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .swatch-btn {
+      min-height: var(--touch-min);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .swatch-btn.is-active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .swatch-dot {
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 480px) {
+      .adaptive-split {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+    @container (max-width: 479px) {
+      .adaptive-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .app-header { padding: var(--space-md); }
+      .card, .status-card { padding: var(--space-md); }
+      .semaforo-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print Styles for PDF Report */
+    @media print {
+      body { background: var(--background); }
+      .app-shell { border-top: 0; padding-bottom: 0; max-width: 100%; }
+      .bottom-nav, .no-print, .header-profile-pill { display: none !important; }
+      .card, .status-card { box-shadow: none; break-inside: avoid; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true" id="header-brand-mark">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+          <div class="brand-title">App Maleta Lite</div>
+          <div class="brand-subtitle" id="header-context">Maleta da Consultora de Alimentos · Visita guiada RDC 216</div>
+        </div>
+      </div>
+      <button type="button" class="header-profile-pill no-print" onclick="navigateTo('perfil')">
+        <i data-lucide="user" aria-hidden="true"></i>
+        <span id="header-profile-label">Configurar perfil</span>
+      </button>
+    </header>
+
+    <main id="app-main" class="page-grid" aria-live="polite"></main>
+  </div>
+
+  <nav class="bottom-nav no-print" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item" data-tab="inicio" onclick="navigateTo('inicio')">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span>Início</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="clientes" onclick="navigateTo('clientes')">
+        <i data-lucide="store" aria-hidden="true"></i>
+        <span>Clientes</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="visitas" onclick="navigateTo('visitas')">
+        <i data-lucide="clipboard-list" aria-hidden="true"></i>
+        <span>Visitas</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="pro" onclick="navigateTo('pro')">
+        <i data-lucide="lock" aria-hidden="true"></i>
+        <span>PRO</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="mais" onclick="navigateTo('mais')">
+        <i data-lucide="ellipsis" aria-hidden="true"></i>
+        <span>Mais</span>
+      </button>
+    </div>
+  </nav>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DADOS NORMATIVOS: RDC 216/2004 (8 BLOCOS) & SIMULADO CVS 3/2026
+       ============================================================ */
+    const RDC_BLOCKS = [
+      {
+        id: `b1`,
+        numero: 1,
+        titulo: `Edificação, Instalações e Layout`,
+        referencia: `RDC 216/2004 — Item 4.1`,
+        itens: [
+          {
+            id: `1.1`,
+            texto: `Pisos, paredes e tetos lisos, impermeáveis, laváveis e livres de rachaduras, bolores ou descascamentos.`,
+            acao5w2h: {
+              what: `Reparar revestimentos danificados e realizar pintura lavável epóxi/acrílica nas superfícies comprometidas.`,
+              why: `Evitar acúmulo de sujidades, umidade e contaminação física/microbiológica dos alimentos.`,
+              where: `Área de manipulação e estoque`,
+              who: `Proprietário / Manutenção`,
+              when: `30 dias`,
+              how: `Regularizar massa corrida resistente à umidade e aplicar tinta lavável de cor clara fora do horário de produção.`,
+              howMuch: `Orçamento de manutenção`
+            }
+          },
+          {
+            id: `1.2`,
+            texto: `Portas ajustadas aos batentes com fechamento automático (mola) e janelas/aberturas providas de telas milimetradas removíveis.`,
+            acao5w2h: {
+              what: `Instalar mola hidráulica nas portas de acesso e telas milimetradas (≤ 2 mm) removíveis nas janelas.`,
+              why: `Impedir o acesso de vetores, pragas urbanas e poeira externa às áreas de preparo.`,
+              where: `Acessos externos da cozinha`,
+              who: `Proprietário / Manutenção`,
+              when: `15 dias`,
+              how: `Fixar telas em quadros removíveis com velcro ou trilho para facilitar higienização semanal.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `1.3`,
+            texto: `Luminárias limpas, com proteção contra quedas e explosões (calha ou película) sobre áreas de manipulação.`,
+            acao5w2h: {
+              what: `Instalar protetores acrílicos ou lâmpadas LED com capa de proteção contra estilhaços.`,
+              why: `Prevenir contaminação física por fragmentos de vidro sobre alimentos expostos.`,
+              where: `Cozinha e área de porcionamento`,
+              who: `Manutenção / Eletricista`,
+              when: `15 dias`,
+              how: `Substituir luminárias abertas por modelos herméticos ou instalar difusores fechados.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `1.4`,
+            texto: `Ventilação e sistema de exaustão garantindo conforto térmico e renovação de ar sem fluxo direto sobre os alimentos.`,
+            acao5w2h: {
+              what: `Limpar filtros da coifa e redirecionar ventiladores ou fluxo de ar para longe das bancadas de preparo.`,
+              why: `Evitar condensação de vapores, gotejamento de gordura e contaminação cruzada pelo ar.`,
+              where: `Cocção e preparo`,
+              who: `Líder de cozinha / Manutenção`,
+              when: `7 dias`,
+              how: `Programar lavagem semanal dos filtros da coifa e revisar posicionamento dos equipamentos.`,
+              howMuch: `R$ 0 (ajuste operacional)`
+            }
+          }
+        ]
+      },
+      {
+        id: `b2`,
+        numero: 2,
+        titulo: `Higienização de Instalações, Equipamentos e Móveis`,
+        referencia: `RDC 216/2004 — Item 4.2`,
+        itens: [
+          {
+            id: `2.1`,
+            texto: `Produtos saneantes regularizados na ANVISA/MS, com diluição correta e armazenados fora das áreas de alimentos.`,
+            acao5w2h: {
+              what: `Substituir produtos clandestinos/caseiros por saneantes com registro na ANVISA e segregar em DML fechado.`,
+              why: `Garantir eficácia sanitizante e eliminar risco de contaminação química nos alimentos.`,
+              where: `Depósito de Material de Limpeza (DML)`,
+              who: `Responsável pelas compras`,
+              when: `Imediato (24h)`,
+              how: `Exigir FISPQ/rótulo com nº MS na compra, identificar borrifadores com diluição e trancar em armário exclusivo.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `2.2`,
+            texto: `Equipamentos, bancadas e utensílios em material liso, lavável, sem madeira ou ferrugem, guardados protegidos.`,
+            acao5w2h: {
+              what: `Retirar tábuas de madeira e utensílios avariados, substituindo por polietileno/inox e mantendo proteção após secagem.`,
+              why: `Materiais porosos e frestas retêm resíduos orgânicos e favorecem biofilmes bacterianos.`,
+              where: `Bancadas de preparo e estoque de utensílios`,
+              who: `Gerente de cozinha`,
+              when: `7 dias`,
+              how: `Inspecionar todos os utensílios, descartar os fissurados e organizar caixas fechadas higienizadas para guarda.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `2.3`,
+            texto: `Ausência de panos de tecido reutilizáveis para secagem de mãos, bancadas ou utensílios (uso exclusivo de descartáveis).`,
+            acao5w2h: {
+              what: `Retirar panos de prato/tecido da cozinha e implantar rolos de papel descartável ou panos multiuso descartáveis.`,
+              why: `Panos de tecido acumulam umidade e disseminam microrganismos entre superfícies.`,
+              where: `Todas as bancadas e pias`,
+              who: `Equipe de cozinha`,
+              when: `Imediato (24h)`,
+              how: `Fornecer dispenser de papel toalha não reciclado e definir troca de pano multiuso descartável a cada turno.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `2.4`,
+            texto: `Reservatório de água íntegro, tampado e com higienização semestral comprovada por certificado ou planilha.`,
+            acao5w2h: {
+              what: `Realizar limpeza e desinfecção do reservatório de água e arquivar laudo/certificado semestral.`,
+              why: `Assegurar potabilidade da água utilizada no preparo de alimentos, gelo e higienização.`,
+              where: `Reservatório superior/inferior`,
+              who: `Proprietário / Empresa especializada`,
+              when: `15 dias`,
+              how: `Contratar limpeza semestral ou seguir POP de higienização com registro de data, cloro utilizado e responsável.`,
+              howMuch: `Custo de serviço semestral`
+            }
+          }
+        ]
+      },
+      {
+        id: `b3`,
+        numero: 3,
+        titulo: `Controle Integrado de Vetores e Pragas Urbanas`,
+        referencia: `RDC 216/2004 — Item 4.3`,
+        itens: [
+          {
+            id: `3.1`,
+            texto: `Ausência de vetores e pragas urbanas, bem como de vestígios (fezes, ootecas, embalagens roídas) nas áreas internas e externas.`,
+            acao5w2h: {
+              what: `Acionar empresa de controle de pragas para visita corretiva e realizar limpeza pesada com vedação de frestas.`,
+              why: `Pragas são vetores mecânicos de patógenos graves e causam interdição sanitária imediata.`,
+              where: `Cozinha, estoque e área de resíduos`,
+              who: `Gerente / Controladora de pragas`,
+              when: `Imediato (24h)`,
+              how: `Inspecionar rodapés, motores de geladeiras e ralos; aplicar reforço químico/iscas em pontos seguros.`,
+              howMuch: `Incluso no contrato / Chamado extra`
+            }
+          },
+          {
+            id: `3.2`,
+            texto: `Ralos sifonados e dotados de dispositivos escamoteáveis (abre-fecha) mantidos fechados quando fora de uso.`,
+            acao5w2h: {
+              what: `Substituir grelhas simples por ralos escamoteáveis com trava e tela interna.`,
+              why: `Bloquear o acesso de baratas e roedores vindos da rede de esgoto.`,
+              where: `Pisos da cozinha, higienização e sanitários`,
+              who: `Manutenção`,
+              when: `7 dias`,
+              how: `Instalar tampas abre-fecha e treinar equipe de limpeza para fechar sempre após o escoamento.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `3.3`,
+            texto: `Certificado de desinsetização e desratização vigente, emitido por empresa com licença sanitária e ambiental.`,
+            acao5w2h: {
+              what: `Renovar o serviço de controle químico de pragas com empresa licenciada e arquivar certificado e mapas de iscas.`,
+              why: `Cumprir exigência legal da RDC 216 e comprovar prevenção contínua à Vigilância Sanitária.`,
+              where: `Pasta de documentos sanitários`,
+              who: `Proprietário / Administrativo`,
+              when: `7 dias`,
+              how: `Solicitar cópia do alvará sanitário da prestadora, ficha técnica dos praguicidas e certificado atualizado.`,
+              howMuch: `Contrato periódico`
+            }
+          },
+          {
+            id: `3.4`,
+            texto: `Lixeiras com tampa acionada por pedal, revestidas com saco resistente, e área externa livre de entulhos.`,
+            acao5w2h: {
+              what: `Substituir lixeiras quebradas por modelos com pedal íntegro e remover caixas/entulhos da área externa.`,
+              why: `Evitar contato manual contaminado ao descartar resíduos e eliminar abrigos para pragas.`,
+              where: `Áreas internas e depósito de lixo`,
+              who: `Gerente / Auxiliar de serviços`,
+              when: `7 dias`,
+              how: `Retirar resíduos sempre que atingir 2/3 da capacidade e manter tambores externos tampados.`,
+              howMuch: `Baixo custo`
+            }
+          }
+        ]
+      },
+      {
+        id: `b4`,
+        numero: 4,
+        titulo: `Manipuladores de Alimentos`,
+        referencia: `RDC 216/2004 — Item 4.6`,
+        itens: [
+          {
+            id: `4.1`,
+            texto: `Atestados de Saúde Ocupacional (ASOs) e exames periódicos atualizados para todos os manipuladores.`,
+            acao5w2h: {
+              what: `Agendar exames clínicos/ocupacionais pendentes e centralizar cópias dos ASOs vigentes no estabelecimento.`,
+              why: `Garantir que manipuladores não sejam portadores de infecções transmissíveis via alimentos.`,
+              where: `RH / Pasta de documentação`,
+              who: `RH / Gerência`,
+              when: `15 dias`,
+              how: `Conferir validade anual dos ASOs de toda a equipe e encaminhar colaboradores vencidos à clínica ocupacional.`,
+              howMuch: `Custo de exame ocupacional`
+            }
+          },
+          {
+            id: `4.2`,
+            texto: `Uniformes completos de cor clara, limpos, calçados fechados, cabelos protegidos (touca) e ausência total de adornos.`,
+            acao5w2h: {
+              what: `Exigir retirada de anéis, relógios, brincos, esmaltes e padronizar uso correto de touca e uniforme limpo.`,
+              why: `Adornos e pelos são fontes de contaminação física e abrigam microrganismos.`,
+              where: `Vestiário e entrada da cozinha`,
+              who: `Líder de turno / Manipuladores`,
+              when: `Imediato (24h)`,
+              how: `Realizar conferência visual diária na entrada do turno e disponibilizar armário para guarda de pertences pessoais.`,
+              howMuch: `R$ 0 (ajuste de conduta)`
+            }
+          },
+          {
+            id: `4.3`,
+            texto: `Lavatório exclusivo para higiene das mãos em posição estratégica, abastecido com sabonete líquido antisséptico e papel toalha.`,
+            acao5w2h: {
+              what: `Abastecer continuamente a pia de mãos com sabonete antisséptico, papel toalha não reciclado e fixar cartaz de técnica correta.`,
+              why: `A higienização frequente das mãos é a principal barreira contra contaminação cruzada.`,
+              where: `Entrada da manipulação`,
+              who: `Líder de limpeza / Gerência`,
+              when: `Imediato (24h)`,
+              how: `Proibir lavagem de utensílios na pia de mãos e repor insumos a cada início e meio de turno.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `4.4`,
+            texto: `Capacitação comprovada dos manipuladores em Boas Práticas (contaminação, higiene pessoal e manipulação higiênica).`,
+            acao5w2h: {
+              what: `Ministrar treinamento prático de Boas Práticas para toda a equipe com lista de presença e certificado.`,
+              why: `Sustentar a mudança de hábitos e atender requisito obrigatório da RDC 216.`,
+              where: `Salão / Área de treinamento`,
+              who: `Consultora de Alimentos`,
+              when: `15 dias`,
+              how: `Agendar treinamento presencial de 2h focado nas falhas observadas durante a visita técnica.`,
+              howMuch: `Incluso / Proposta de treinamento`
+            }
+          }
+        ]
+      },
+      {
+        id: `b5`,
+        numero: 5,
+        titulo: `Matérias-primas, Ingredientes e Embalagens`,
+        referencia: `RDC 216/2004 — Item 4.7`,
+        itens: [
+          {
+            id: `5.1`,
+            texto: `Recebimento inspecionado com conferência de integridade das embalagens, validade e temperatura de perecíveis.`,
+            acao5w2h: {
+              what: `Implantar planilha de recebimento com termômetro infravermelho/espeto e devolução imediata de cargas fora do padrão.`,
+              why: `Impedir entrada de insumos deteriorados ou fora da temperatura segura na cozinha.`,
+              where: `Área de recebimento`,
+              who: `Estoquista / Recebimento`,
+              when: `7 dias`,
+              how: `Treinar responsável para aferir temperatura (resfriados ≤ 5 °C / congelados ≤ -12 °C ou conforme fabricante) antes de assinar nota.`,
+              howMuch: `R$ 0 (implantação de rotina)`
+            }
+          },
+          {
+            id: `5.2`,
+            texto: `Alimentos armazenados sobre estrados/prateleiras laváveis, respeitando afastamento mínimo do piso, paredes e teto.`,
+            acao5w2h: {
+              what: `Retirar caixas e sacarias do contato direto com o chão e reorganizar prateleiras com espaçamento adequado.`,
+              why: `Facilitar circulação de ar, higienização do piso e inspeção contra pragas e umidade.`,
+              where: `Estoque seco e câmaras frias`,
+              who: `Estoquista / Auxiliares`,
+              when: `Imediato (24h)`,
+              how: `Utilizar estrados plásticos fenestrados e afastar prateleiras 10 cm da parede e 25 cm do piso.`,
+              howMuch: `Baixo custo`
+            }
+          },
+          {
+            id: `5.3`,
+            texto: `Controle rigoroso de validade (PVPS/PEPS) e ausência de produtos vencidos ou sem rótulo de origem.`,
+            acao5w2h: {
+              what: `Descartar itens vencidos ou sem identificação de origem e organizar estoque aplicando regra PVPS (Primeiro que Vence, Primeiro que Sai).`,
+              why: `Evitar risco de intoxicação alimentar e autuação imediata pela fiscalização sanitária.`,
+              where: `Estoque seco, geladeiras e freezers`,
+              who: `Estoquista / Cozinheiro`,
+              when: `Imediato (24h)`,
+              how: `Fazer inventário completo hoje, posicionar lotes com vencimento próximo à frente e realizar ronda diária de validade.`,
+              howMuch: `R$ 0 (gestão de estoque)`
+            }
+          },
+          {
+            id: `5.4`,
+            texto: `Produtos abertos, fracionados ou pré-preparados acondicionados em embalagens fechadas e etiquetados (produto, data abertura/preparo e nova validade).`,
+            acao5w2h: {
+              what: `Implantar etiquetagem padrão em 100% dos produtos abertos e pré-preparados com data de manipulação e validade secundária.`,
+              why: `Garantir rastreabilidade e respeitar o tempo seguro de conservação após abertura da embalagem original.`,
+              where: `Geladeiras, freezers e estoque seco`,
+              who: `Toda a equipe de manipulação`,
+              when: `Imediato (24h)`,
+              how: `Disponibilizar etiquetas adesivas laváveis/caneta permanente nas praças e aplicar tabela de validade pós-abertura.`,
+              howMuch: `Baixo custo`
+            }
+          }
+        ]
+      },
+      {
+        id: `b6`,
+        numero: 6,
+        titulo: `Preparo, Cocção e Controle de Temperaturas`,
+        referencia: `RDC 216/2004 — Item 4.8`,
+        itens: [
+          {
+            id: `6.1`,
+            texto: `Descongelamento realizado exclusivamente sob refrigeração (≤ 5 °C) ou em forno micro-ondas para uso imediato.`,
+            acao5w2h: {
+              what: `Proibir descongelamento em temperatura ambiente ou água parada e programar retirada antecipada para geladeira.`,
+              why: `Descongelamento na bancada mantém a superfície do alimento na zona de perigo (5 °C a 60 °C), multiplicando bactérias.`,
+              where: `Pré-preparo de carnes e pescados`,
+              who: `Cozinheiro / Açougueiro`,
+              when: `Imediato (24h)`,
+              how: `Transferir peças embaladas e etiquetadas para prateleira inferior da geladeira 24h a 48h antes do uso, em recipientes com grade.`,
+              howMuch: `R$ 0 (planejamento de produção)`
+            }
+          },
+          {
+            id: `6.2`,
+            texto: `Tratamento térmico (cocção) assegurando mínimo de 70 °C no centro geométrico dos alimentos ou alteração completa de cor/textura.`,
+            acao5w2h: {
+              what: `Aferir temperatura interna de carnes e preparações críticas com termômetro espeto higienizado com álcool 70%.`,
+              why: `Atingir 70 °C garante destruição de formas vegetativas de microrganismos patogênicos.`,
+              where: `Área de cocção`,
+              who: `Cozinheiro chefe`,
+              when: `Imediato (24h)`,
+              how: `Manter termômetro espeto próximo à chapa/fogão e registrar amostragem diária na planilha de cocção.`,
+              howMuch: `Baixo custo (termômetro)`
+            }
+          },
+          {
+            id: `6.3`,
+            texto: `Conservação a quente (≥ 60 °C por no máximo 6h) ou resfriamento rápido (60 °C para 10 °C em até 2h).`,
+            acao5w2h: {
+              what: `Ajustar banho-maria/pass-through para manter ≥ 60 °C e adotar resfriamento em recipientes rasos sobre banho de gelo.`,
+              why: `Controlar o binômio tempo × temperatura evita germinação de esporos e produção de toxinas.`,
+              where: `Cocção e área de resfriamento`,
+              who: `Cozinheiros`,
+              when: `7 dias`,
+              how: `Dividir preparações quentes em GNs rasas (< 5 cm de altura) para acelerar queda térmica antes de refrigerar.`,
+              howMuch: `R$ 0 (ajuste de processo)`
+            }
+          },
+          {
+            id: `6.4`,
+            texto: `Higienização de hortifrútis realizada em etapas corretas: seleção, lavagem em água corrente, imersão em hipoclorito (100–200 ppm por 15 min) e enxágue.`,
+            acao5w2h: {
+              what: `Padronizar diluição de sanitizante para hortifrútis com dosador medidor, timer e cartaz de preparo visível na pia.`,
+              why: `Eliminar parasitas e bactérias de vegetais consumidos crus sem deixar resíduo excessivo de cloro.`,
+              where: `Pia de pré-preparo de vegetais`,
+              who: `Auxiliar de cozinha`,
+              when: `Imediato (24h)`,
+              how: `Fixar tabela de diluição (ex: produto comercial específico × litros de água) e usar cronômetro de 15 minutos.`,
+              howMuch: `Baixo custo`
+            }
+          }
+        ]
+      },
+      {
+        id: `b7`,
+        numero: 7,
+        titulo: `Armazenamento, Exposição e Distribuição`,
+        referencia: `RDC 216/2004 — Itens 4.8 e 4.9`,
+        itens: [
+          {
+            id: `7.1`,
+            texto: `Equipamentos de refrigeração (≤ 5 °C) e congelamento (≤ -12 °C ou conforme fabricante) com termômetro visível e vedação íntegra.`,
+            acao5w2h: {
+              what: `Regular termostatos, substituir borrachas de vedação rasgadas e instalar termômetros internos de fácil leitura.`,
+              why: `Oscilações térmicas aceleram a deterioração e comprometem a segurança dos perecíveis.`,
+              where: `Geladeiras, balcões frios e freezers`,
+              who: `Manutenção / Refrigeração`,
+              when: `7 dias`,
+              how: `Solicitar visita técnica de refrigeração para revisar gás/vedação e calibrar termômetros.`,
+              howMuch: `Orçamento de manutenção`
+            }
+          },
+          {
+            id: `7.2`,
+            texto: `Alimentos expostos para consumo protegidos por barreiras físicas (protetores salivares) e manipulados com pegadores exclusivos.`,
+            acao5w2h: {
+              what: `Instalar protetor salivar em acrílico/vidro no balcão de exposição e disponibilizar pegadores individuais por cuba.`,
+              why: `Proteger alimentos prontos contra gotículas respiratórias, poeira e contato direto dos clientes.`,
+              where: `Balcão de distribuição / Vitrine`,
+              who: `Proprietário / Atendentes`,
+              when: `15 dias`,
+              how: `Adaptar cobertura protetora sobre o buffet/vitrine e treinar reposição frequente de pegadores limpos.`,
+              howMuch: `Custo moderado`
+            }
+          },
+          {
+            id: `7.3`,
+            texto: `Separação clara entre alimentos crus e prontos para consumo (sem gotejamento cruzado ou contato direto).`,
+            acao5w2h: {
+              what: `Reorganizar prateleiras da geladeira mantendo alimentos prontos no topo, pré-preparados no meio e crus embaixo em caixas fechadas.`,
+              why: `Prevenir contaminação cruzada por gotejamento de sangue ou líquidos de alimentos crus sobre prontos.`,
+              where: `Geladeiras de apoio e câmaras`,
+              who: `Cozinheiro / Auxiliares`,
+              when: `Imediato (24h)`,
+              how: `Identificar prateleiras com etiquetas de setorização e acondicionar carnes cruas exclusivamente em potes tampados na base.`,
+              howMuch: `R$ 0 (reorganização imediata)`
+            }
+          },
+          {
+            id: `7.4`,
+            texto: `Óleo de fritura monitorado (cor, fumaça, espuma) com descarte adequado para empresa coletora e troca periódica.`,
+            acao5w2h: {
+              what: `Substituir óleo escurecido/saturado, implantar filtração diária e destinar óleo usado para recicladora certificada.`,
+              why: `Óleo degradado forma compostos tóxicos (acroleína) prejudiciais à saúde e altera o sabor dos alimentos.`,
+              where: `Fritadeira / Cozinha quente`,
+              who: `Cozinheiro`,
+              when: `Imediato (24h)`,
+              how: `Avaliar ponto de fumaça e cor diariamente, manter temperatura da fritadeira ≤ 180 °C e guardar comprovante de coleta.`,
+              howMuch: `R$ 0 (rotina de troca)`
+            }
+          }
+        ]
+      },
+      {
+        id: `b8`,
+        numero: 8,
+        titulo: `Documentação, POPs e Manual de Boas Práticas`,
+        referencia: `RDC 216/2004 — Item 4.11`,
+        itens: [
+          {
+            id: `8.1`,
+            texto: `Manual de Boas Práticas (MBP) elaborado, personalizado à realidade do local e acessível à equipe e fiscalização.`,
+            acao5w2h: {
+              what: `Elaborar ou atualizar o Manual de Boas Práticas descrevendo fielmente os fluxos, estrutura e controles do estabelecimento.`,
+              why: `Documento obrigatório exigido pela RDC 216/2004 em todas as inspeções sanitárias.`,
+              where: `Pasta sanitária / Gerência`,
+              who: `Consultora de Alimentos`,
+              when: `30 dias`,
+              how: `Redigir MBP personalizado com base no diagnóstico desta visita e disponibilizar versão impressa assinada.`,
+              howMuch: `Proposta de consultoria`
+            }
+          },
+          {
+            id: `8.2`,
+            texto: `Os 4 POPs obrigatórios implementados (Higienização de instalações/equipamentos, Controle de pragas, Reservatório de água e Higiene/saúde dos manipuladores).`,
+            acao5w2h: {
+              what: `Elaborar, imprimir e treinar a equipe nos 4 Procedimentos Operacionais Padronizados obrigatórios da RDC 216.`,
+              why: `Padronizar rotinas críticas de higiene e comprovar execução contínua à autoridade sanitária.`,
+              where: `Pasta sanitária e murais setoriais`,
+              who: `Consultora / Gerente`,
+              when: `15 dias`,
+              how: `Entregar os 4 POPs com frequência, responsável, produtos utilizados e formulários de registro.`,
+              howMuch: `Proposta de consultoria`
+            }
+          },
+          {
+            id: `8.3`,
+            texto: `Planilhas diárias de controle (temperatura de geladeiras/freezers, higienização, recebimento e troca de óleo) preenchidas sem rasuras.`,
+            acao5w2h: {
+              what: `Implantar pranchetas setoriais com planilhas de monitoramento diário e revisar preenchimento ao final de cada turno.`,
+              why: `Registros diários comprovam o histórico de segurança alimentar e permitem agir rápido em desvios.`,
+              where: `Geladeiras, recebimento e cocção`,
+              who: `Líderes de turno`,
+              when: `7 dias`,
+              how: `Fixar planilhas em locais visíveis com caneta presa e definir checagem diária pela gerência.`,
+              howMuch: `Baixo custo (impressão)`
+            }
+          },
+          {
+            id: `8.4`,
+            texto: `Existência de responsável capacitado (proprietário ou funcionário designado) para supervisão das Boas Práticas durante o funcionamento.`,
+            acao5w2h: {
+              what: `Formalizar indicação do Responsável pelas Boas Práticas e garantir certificação de curso específico de capacitação.`,
+              why: `A RDC 216 exige profissional capacitado presente para supervisionar e corrigir desvios operacionais.`,
+              where: `Gestão do estabelecimento`,
+              who: `Proprietário / Líder designado`,
+              when: `15 dias`,
+              how: `Realizar capacitação com carga horária adequada em Boas Práticas e manter certificado arquivado no local.`,
+              howMuch: `Incluso na consultoria`
+            }
+          }
+        ]
+      }
+    ];
+
+    const CVS_SIMULADO_ITENS = [
+      {
+        id: `cvs1`,
+        eixo: `Governança & Responsabilidade`,
+        titulo: `Responsável capacitado e documentação técnica revisada para as exigências da Portaria CVS 3/2026`,
+        detalhe: `Atualização de procedimentos operacionais e registros que substituirão a CVS 5/2013 em SP a partir de 01/02/2027.`
+      },
+      {
+        id: `cvs2`,
+        eixo: `Monitoramento Térmico`,
+        titulo: `Controle e registro rastreável de temperaturas (recebimento, cadeia fria, cocção, espera quente e resfriamento)`,
+        detalhe: `Termômetros calibrados/conferidos periodicamente e planilhas preenchidas em tempo real sem lacunas.`
+      },
+      {
+        id: `cvs3`,
+        eixo: `Rastreabilidade & Alergênicos`,
+        titulo: `Identificação rigorosa de insumos fracionados, pré-preparados e gestão de alergênicos alimentares`,
+        detalhe: `Etiquetagem padronizada com lote/origem, data de manipulação, validade secundária e prevenção de contato cruzado de alergênicos.`
+      },
+      {
+        id: `cvs4`,
+        eixo: `Água & Gelo`,
+        titulo: `Comprovação de potabilidade da água, manutenção de filtros e higienização semestral de reservatórios`,
+        detalhe: `Laudos, troca periódica de elementos filtrantes de máquinas de gelo/bebedouros e limpeza documentada.`
+      },
+      {
+        id: `cvs5`,
+        eixo: `Manipuladores & Saúde`,
+        titulo: `Controle de saúde ocupacional (ASOs), capacitação contínua e barreiras de higiene pessoal`,
+        detalhe: `Pias exclusivas abastecidas, ausência de adornos e treinamento documentado com periodicidade definida.`
+      },
+      {
+        id: `cvs6`,
+        eixo: `Controle de Pragas & Estrutura`,
+        titulo: `Programa Integrado de Vetores e Pragas com barreiras físicas íntegras (ralos, telas, portas)`,
+        detalhe: `Documentação da controladora licenciada, mapa de iscas atualizado e ações corretivas para não conformidades estruturais.`
+      },
+      {
+        id: `cvs7`,
+        eixo: `Fluxo & Prevenção de Cruzamento`,
+        titulo: `Ordenamento de fluxo sem cruzamento crítico entre áreas sujas/limpas e alimentos crus/prontos`,
+        detalhe: `Separação física ou barreiras temporais documentadas com higienização intermediária rigorosa.`
+      },
+      {
+        id: `cvs8`,
+        eixo: `Delivery & Transporte`,
+        titulo: `Controle térmico, embalagens invioláveis e higienização de caixas térmicas para entregas (delivery)`,
+        detalhe: `Procedimento específico de despacho, tempo máximo de entrega e higienização diária dos bags/caixas.`
+      },
+      {
+        id: `cvs9`,
+        eixo: `Amostras & Rastreamento`,
+        titulo: `Guarda de amostras de alimentos preparados (quando aplicável ao serviço) e rastreabilidade de lotes`,
+        detalhe: `Coleta padronizada em embalagens estéreis identificadas por 72 horas em temperatura controlada.`
+      },
+      {
+        id: `cvs10`,
+        eixo: `Resíduos & Sustentabilidade`,
+        titulo: `Segregação de resíduos, descarte certificado de óleo saturado e limpeza frequente da área externa`,
+        detalhe: `Evitar atração de vetores e manter comprovantes de destinação ambientalmente adequada.`
+      }
+    ];
+
+    /* ============================================================
+       ESTADO PERSISTENTE (window.notebookAppApi)
+       ============================================================ */
+    const DEFAULT_STATE = {
+      profile: {
+        nome: ``,
+        crn: ``,
+        especialidade: `Consultora de Alimentos · Boas Práticas`,
+        telefone: ``,
+        email: ``,
+        logoSymbol: `shield-check`,
+        logoColor: `teal`,
+        logoInitials: ``,
+        logoCustomSvg: ``
+      },
+      clients: [],
+      visits: [],
+      simulado: {
+        answers: {},
+        clientName: ``,
+        updatedAt: ``
+      },
+      proInterestRequested: false
+    };
+
+    let appState = cloneData(DEFAULT_STATE);
+    let currentRoute = `inicio`;
+    let activeVisitId = null;
+    let activeVisitSubtab = `checklist`; // checklist | 5w2h
+    let activeBlockFilter = `all`; // all | pending | nc | b1..b8
+    let clientSearchQuery = ``;
+    let clientSegmentFilter = `Todos`;
+    let visitStatusFilter = `Todas`;
+    let proPreviewTab = `agenda`; // agenda | vencimentos | mensal
+    let roiClients = 6;
+    let roiTicket = 1200;
+    let inlineBanner = null; // { tone, text }
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function generateId(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getTotalChecklistItems() {
+      return RDC_BLOCKS.reduce((acc, b) => acc + b.itens.length, 0);
+    }
+
+    function getDaysUntilCvs2027() {
+      const target = new Date(2027, 1, 1); // 01/02/2027
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffMs = target.getTime() - today.getTime();
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      return days > 0 ? days : 0;
+    }
+
+    function formatDateBr(isoDate) {
+      if (!isoDate) return `—`;
+      const parts = String(isoDate).split(`-`);
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return isoDate;
+    }
+
+    function getTodayIso() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, `0`);
+      const dd = String(d.getDate()).padStart(2, `0`);
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    /* ============================================================
+       CÁLCULO DE CONFORMIDADE, SEMÁFORO E 5W2H
+       ============================================================ */
+    function computeVisitStats(visit) {
+      const answers = visit && visit.answers ? visit.answers : {};
+      let c = 0;
+      let nc = 0;
+      let na = 0;
+      const total = getTotalChecklistItems();
+      const blockStats = [];
+
+      for (const block of RDC_BLOCKS) {
+        let bc = 0;
+        let bnc = 0;
+        let bna = 0;
+        for (const item of block.itens) {
+          const ans = answers[item.id];
+          if (ans === `C`) { c++; bc++; }
+          else if (ans === `NC`) { nc++; bnc++; }
+          else if (ans === `NA`) { na++; bna++; }
+        }
+        const bApplicable = bc + bnc;
+        const bPct = bApplicable > 0 ? Math.round((bc / bApplicable) * 100) : null;
+        blockStats.push({
+          id: block.id,
+          numero: block.numero,
+          titulo: block.titulo,
+          c: bc,
+          nc: bnc,
+          na: bna,
+          answered: bc + bnc + bna,
+          total: block.itens.length,
+          pct: bPct
+        });
+      }
+
+      const answered = c + nc + na;
+      const applicable = c + nc;
+      const pct = applicable > 0 ? Math.round((c / applicable) * 100) : null;
+
+      let semaforo = `neutro`;
+      let semaforoLabel = `Aguardando marcações`;
+      let semaforoGrupo = `—`;
+      let chipStatus = `info`;
+
+      if (pct !== null) {
+        if (pct >= 76) {
+          semaforo = `verde`;
+          semaforoLabel = `Verde · Adequado (Grupo 1)`;
+          semaforoGrupo = `≥ 76%`;
+          chipStatus = `ok`;
+        } else if (pct >= 51) {
+          semaforo = `amarelo`;
+          semaforoLabel = `Amarelo · Atenção (Grupo 2)`;
+          semaforoGrupo = `51% a 75%`;
+          chipStatus = `warn`;
+        } else {
+          semaforo = `vermelho`;
+          semaforoLabel = `Vermelho · Crítico (Grupo 3)`;
+          semaforoGrupo = `≤ 50%`;
+          chipStatus = `alert`;
+        }
+      }
+
+      return { c, nc, na, answered, total, applicable, pct, semaforo, semaforoLabel, semaforoGrupo, chipStatus, blockStats };
+    }
+
+    function getNcActionsForVisit(visit) {
+      const answers = visit && visit.answers ? visit.answers : {};
+      const overrides = visit && visit.actions ? visit.actions : {};
+      const rows = [];
+
+      for (const block of RDC_BLOCKS) {
+        for (const item of block.itens) {
+          if (answers[item.id] === `NC`) {
+            const ov = overrides[item.id] || {};
+            rows.push({
+              itemId: item.id,
+              blockTitulo: `Bloco ${block.numero} · ${block.titulo}`,
+              itemTexto: item.texto,
+              observacao: ov.observacao || ``,
+              what: ov.what || item.acao5w2h.what,
+              why: ov.why || item.acao5w2h.why,
+              where: ov.where || item.acao5w2h.where,
+              who: ov.who || item.acao5w2h.who,
+              when: ov.when || item.acao5w2h.when,
+              how: ov.how || item.acao5w2h.how,
+              howMuch: ov.howMuch || item.acao5w2h.howMuch,
+              prioridade: ov.prioridade || ((item.acao5w2h.when || ``).includes(`Imediato`) ? `Alta` : `Média`)
+            });
+          }
+        }
+      }
+      return rows;
+    }
+
+    /* ============================================================
+       LOGO SVG DA CONSULTORA (ZERO RASTER NO setAppState)
+       ============================================================ */
+    function getBrandColorToken(colorKey) {
+      const map = {
+        teal: `var(--brand-teal)`,
+        green: `var(--brand-green)`,
+        indigo: `var(--brand-indigo)`,
+        amber: `var(--brand-amber)`
+      };
+      return map[colorKey] || `var(--brand-teal)`;
+    }
+
+    function getProfileInitials(profile) {
+      if (profile.logoInitials && profile.logoInitials.trim()) {
+        return profile.logoInitials.trim().slice(0, 3).toUpperCase();
+      }
+      if (!profile.nome || !profile.nome.trim()) return `MC`;
+      const words = profile.nome.trim().split(/\s+/).filter(Boolean);
+      const filtered = words.filter(w => !/^(dra\.?|dr\.?|da|de|do|dos|das)$/i.test(w));
+      const base = filtered.length ? filtered : words;
+      if (base.length === 1) return base[0].slice(0, 2).toUpperCase();
+      return (base[0][0] + base[base.length - 1][0]).toUpperCase();
+    }
+
+    function renderConsultantLogoSvg(profile, sizePx) {
+      const s = sizePx || 52;
+      if (profile.logoCustomSvg && profile.logoCustomSvg.includes(`<svg`)) {
+        return `<div style="width:${s}px;height:${s}px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--rounded);border:var(--card-border);background:var(--background);">${profile.logoCustomSvg}</div>`;
+      }
+      const color = getBrandColorToken(profile.logoColor);
+      const initials = escapeHtml(getProfileInitials(profile));
+      const sym = profile.logoSymbol || `shield-check`;
+
+      let innerPath = `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
+      if (sym === `leaf`) {
+        innerPath = `<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
+      } else if (sym === `clipboard`) {
+        innerPath = `<rect width="12" height="16" x="6" y="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 4h6v2H9zM9 11h6M9 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
+      } else if (sym === `monogram`) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true" style="border-radius:var(--rounded);flex-shrink:0;">
+          <rect x="1" y="1" width="46" height="46" rx="10" fill="${color}"/>
+          <text x="24" y="29" text-anchor="middle" fill="var(--on-primary)" font-family="Figtree, sans-serif" font-weight="800" font-size="16">${initials}</text>
+        </svg>`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true" style="border-radius:var(--rounded);border:var(--card-border);background:var(--background);color:${color};flex-shrink:0;">
+        <rect x="2" y="2" width="44" height="44" rx="9" fill="var(--surface-container-low)"/>
+        <g transform="translate(12, 8) scale(1)">${innerPath}</g>
+        <text x="24" y="41" text-anchor="middle" fill="${color}" font-family="Figtree, sans-serif" font-weight="800" font-size="9" letter-spacing="0.06em">${initials}</text>
+      </svg>`;
+    }
+
+    /* ============================================================
+       PERSISTÊNCIA SEGURA VIA window.notebookAppApi
+       ============================================================ */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silencioso no sandbox se indisponível
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              profile: Object.assign({}, DEFAULT_STATE.profile, saved.profile || {}),
+              clients: Array.isArray(saved.clients) ? saved.clients : [],
+              visits: Array.isArray(saved.visits) ? saved.visits : [],
+              simulado: Object.assign({}, DEFAULT_STATE.simulado, saved.simulado || {}),
+              proInterestRequested: Boolean(saved.proInterestRequested)
+            };
+          }
+        }
+      } catch (err) {
+        appState = cloneData(DEFAULT_STATE);
+      }
+    }
+
+    /* ============================================================
+       ROTEAMENTO E NAVEGAÇÃO
+       ============================================================ */
+    function navigateTo(route, paramId) {
+      inlineBanner = null;
+      if (route === `visita` && paramId) {
+        activeVisitId = paramId;
+        currentRoute = `visita`;
+      } else if (route === `relatorio` && paramId) {
+        activeVisitId = paramId;
+        currentRoute = `relatorio`;
+      } else {
+        currentRoute = route;
+      }
+
+      if (window.location.hash !== `#${currentRoute}`) {
+        try {
+          history.replaceState(null, ``, `#${currentRoute}`);
+        } catch (e) {
+          // ignore sandbox hash errors
+        }
+      }
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: `auto` });
+    }
+
+    function updateChrome() {
+      const ctxEl = document.getElementById(`header-context`);
+      const profLabel = document.getElementById(`header-profile-label`);
+      const brandMark = document.getElementById(`header-brand-mark`);
+
+      const contextMap = {
+        inicio: `Maleta da Consultora de Alimentos · Visita guiada RDC 216`,
+        clientes: `Gestão de estabelecimentos cadastrados`,
+        visitas: `Visitas técnicas e relatórios`,
+        pro: `Consultora PRO · Recursos avançados`,
+        mais: `Referências, dados e configurações`,
+        perfil: `Perfil profissional da consultora`,
+        simulado: `Simulado de adequação · Portaria CVS 3/2026 (SP)`,
+        'novocliente/visita': `Cadastro rápido e início de visita RDC 216`,
+        visita: `Checklist guiado RDC 216/2004`,
+        relatorio: `Relatório técnico de visita e Plano 5W2H`,
+        'guia-rdc216': `Metodologia de cálculo, semáforo e 5W2H`,
+        sobre: `Sobre o App Maleta Lite`
+      };
+
+      if (ctxEl) ctxEl.textContent = contextMap[currentRoute] || contextMap.inicio;
+
+      if (profLabel) {
+        if (appState.profile.nome && appState.profile.nome.trim()) {
+          const crnText = appState.profile.crn ? ` · ${appState.profile.crn}` : ``;
+          profLabel.textContent = `${appState.profile.nome.split(` `)[0]}${crnText}`;
+        } else {
+          profLabel.textContent = `Configurar perfil`;
+        }
+      }
+
+      if (brandMark) {
+        if (appState.profile.nome && appState.profile.nome.trim()) {
+          brandMark.innerHTML = renderConsultantLogoSvg(appState.profile, 38);
+          brandMark.style.background = `transparent`;
+          brandMark.style.border = `0`;
+        } else {
+          brandMark.innerHTML = `<i data-lucide="shield-check"></i>`;
+          brandMark.style.background = `var(--primary-container)`;
+          brandMark.style.border = `var(--card-border)`;
+        }
+      }
+
+      // Highlight bottom nav tab
+      let activeTab = currentRoute;
+      if (currentRoute === `novocliente/visita` || currentRoute === `visita` || currentRoute === `relatorio`) {
+        activeTab = `visitas`;
+      } else if (currentRoute === `perfil` || currentRoute === `simulado` || currentRoute === `guia-rdc216` || currentRoute === `sobre`) {
+        activeTab = `mais`;
+      }
+      if (currentRoute === `inicio`) activeTab = `inicio`;
+
+      const navItems = document.querySelectorAll(`.bottom-nav .nav-item`);
+      navItems.forEach(btn => {
+        const tab = btn.getAttribute(`data-tab`);
+        if (tab === activeTab) {
+          btn.classList.add(`is-active`);
+          btn.setAttribute(`aria-current`, `page`);
+        } else {
+          btn.classList.remove(`is-active`);
+          btn.removeAttribute(`aria-current`);
+        }
+      });
+    }
+
+    function renderFeedbackBanner() {
+      if (!inlineBanner) return ``;
+      const icon = inlineBanner.tone === `ok` ? `circle-check` : inlineBanner.tone === `warn` ? `triangle-alert` : `info`;
+      return `
+        <div class="feedback-banner" data-tone="${inlineBanner.tone}" role="status">
+          <i data-lucide="${icon}" aria-hidden="true"></i>
+          <span>${escapeHtml(inlineBanner.text)}</span>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       RENDERIZAÇÃO DAS TELAS
+       ============================================================ */
+    function renderApp() {
+      updateChrome();
+      const main = document.getElementById(`app-main`);
+      if (!main) return;
+
+      let html = ``;
+      switch (currentRoute) {
+        case `inicio`:
+          html = renderInicioView();
+          break;
+        case `novocliente/visita`:
+          html = renderNovoClienteVisitaView();
+          break;
+        case `visita`:
+          html = renderVisitaChecklistView();
+          break;
+        case `relatorio`:
+          html = renderRelatorioView();
+          break;
+        case `simulado`:
+          html = renderSimuladoCvsView();
+          break;
+        case `perfil`:
+          html = renderPerfilView();
+          break;
+        case `clientes`:
+          html = renderClientesView();
+          break;
+        case `visitas`:
+          html = renderVisitasView();
+          break;
+        case `pro`:
+          html = renderProView();
+          break;
+        case `mais`:
+          html = renderMaisView();
+          break;
+        case `guia-rdc216`:
+          html = renderGuiaRdcView();
+          break;
+        case `sobre`:
+          html = renderSobreView();
+          break;
+        default:
+          html = renderInicioView();
+      }
+
+      main.innerHTML = `<div class="view-enter" style="display:grid;gap:var(--space-md);">${renderFeedbackBanner()}${html}</div>`;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ---------- 1. TELA INÍCIO ---------- */
+    function renderInicioView() {
+      const totalClients = appState.clients.length;
+      const openVisits = appState.visits.filter(v => v.status !== `concluida`).length;
+      const daysLeft = getDaysUntilCvs2027();
+      const hasProfile = Boolean(appState.profile.nome && appState.profile.nome.trim());
+      const recentVisits = [...appState.visits].sort((a, b) => (b.updatedAt || ``).localeCompare(a.updatedAt || ``)).slice(0, 4);
+
+      const profileBannerText = hasProfile
+        ? `Perfil ativo: ${escapeHtml(appState.profile.nome)}${appState.profile.crn ? ` · ${escapeHtml(appState.profile.crn)}` : ``}`
+        : `Primeiro passo: preencha seu nome, CRN e logo. Eles aparecem no relatório.`;
+
+      const profileStatusChip = hasProfile
+        ? `<span class="chip">Configurado</span>`
+        : `<span class="chip" data-status="warn">Pendente</span>`;
+
+      let visitsListHtml = `
+        <div class="card" style="text-align:center;display:grid;gap:var(--space-sm);justify-items:center;">
+          <p class="lede" style="margin:0 auto;">Nenhuma visita ainda. Toque em "+ Nova visita".</p>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="loadDemoData()">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Carregar exemplo demonstrativo
+          </button>
+        </div>
+      `;
+
+      if (recentVisits.length > 0) {
+        visitsListHtml = `<div style="display:grid;gap:var(--space-sm);">` + recentVisits.map(v => {
+          const client = appState.clients.find(c => c.id === v.clientId);
+          const stats = computeVisitStats(v);
+          const barStatus = stats.semaforo === `verde` ? `ok` : stats.semaforo === `amarelo` ? `warn` : stats.semaforo === `vermelho` ? `alert` : ``;
+          const pctLabel = stats.pct !== null ? `${stats.pct}%` : `0%`;
+          const statusChip = v.status === `concluida`
+            ? `<span class="chip">Concluída</span>`
+            : `<span class="chip" data-status="info">Em andamento</span>`;
+
+          return `
+            <div class="status-card" data-status="${barStatus}" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+              <div style="display:grid;gap:var(--space-xs);min-width:0;">
+                <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                  <strong class="title-card">${escapeHtml(client ? client.nome : `Estabelecimento`)}</strong>
+                  ${statusChip}
+                </div>
+                <div class="kicker">${formatDateBr(v.data)} · ${stats.answered}/${stats.total} itens · ${stats.nc} NC(s)</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <span class="chip" data-status="${stats.chipStatus}">${pctLabel} · ${stats.semaforo === `neutro` ? `Sem nota` : stats.semaforo.toUpperCase()}</span>
+                <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('${v.status === `concluida` ? `relatorio` : `visita`}', '${v.id}')">
+                  ${v.status === `concluida` ? `Ver relatório` : `Continuar`}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join(``) + `</div>`;
+      }
+
+      return `
+        <section class="status-card" aria-label="Boas-vindas e fluxo da visita">
+          <div style="display:grid;gap:var(--space-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="chip" data-status="info">Visita guiada · RDC 216</span>
+              <span class="kicker">Checklist em campo</span>
+            </div>
+            <h1 class="title-display">Bem-vinda! Faça o checklist no celular e saia da cozinha com o relatório pronto.</h1>
+            <div class="flow-steps" aria-label="Etapas do atendimento">
+              <span class="flow-step-item">Cadastre o cliente</span>
+              <span aria-hidden="true">→</span>
+              <span>marque C, NC ou NA por bloco</span>
+              <span aria-hidden="true">→</span>
+              <span>veja a % e o semáforo</span>
+              <span aria-hidden="true">→</span>
+              <span>plano de ação 5W2H automático</span>
+              <span aria-hidden="true">→</span>
+              <span class="flow-step-item">relatório em PDF</span>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="navigateTo('novocliente/visita')">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                + Nova visita
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section style="display:grid;gap:var(--space-sm);" aria-label="Configuração e plano PRO">
+          <button type="button" class="action-tile" onclick="navigateTo('perfil')">
+            <div class="action-tile-main">
+              <div class="icon-circle" aria-hidden="true">
+                <i data-lucide="user"></i>
+              </div>
+              <div style="display:grid;gap:var(--space-xs);">
+                <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-headline);font-size:1rem;">Perfil da consultora</strong>
+                  ${profileStatusChip}
+                </div>
+                <span style="color:var(--on-surface-variant);font-size:0.9375rem;">${profileBannerText}</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="action-tile" data-variant="pro" onclick="navigateTo('pro')">
+            <div class="action-tile-main">
+              <div class="icon-circle" data-variant="pro" aria-hidden="true">
+                <i data-lucide="lock"></i>
+              </div>
+              <div style="display:grid;gap:var(--space-xs);">
+                <strong style="font-family:var(--font-headline);font-size:1rem;">Consultora PRO</strong>
+                <span style="color:var(--on-surface-variant);font-size:0.9375rem;">Todos os clientes, agenda, relatório mensal em PDF e avisos de vencimento</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </section>
+
+        <section class="status-card" data-status="warn" aria-label="Simulado CVS 3/2026 São Paulo">
+          <div style="display:grid;gap:var(--space-sm);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="chip" data-status="warn">Novo · Simulado de adequação</span>
+              <span class="chip" data-status="info">faltam ${daysLeft} dias para 01/02/2027</span>
+            </div>
+            <h2 class="title-card">Simulado CVS 3/2026 · São Paulo</h2>
+            <p class="lede">Avalie a prontidão do estabelecimento para a transição da CVS 5/2013 para a nova Portaria estadual.</p>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="navigateTo('simulado')">
+                <i data-lucide="flask-conical" aria-hidden="true"></i>
+                Iniciar simulado CVS 3/2026
+              </button>
+            </div>
+            <p style="font-size:0.8125rem;color:var(--on-surface-variant);line-height:1.5;">
+              Portaria CVS nº 3/2026 (DOE-SP 06/07/2026); vigência adiada para 01/02/2027 pela Portaria CVS nº 9/2026. Até 31/01/2027 vale a CVS 5/2013. Válida só no Estado de São Paulo.
+            </p>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Resumo operacional">
+          <button type="button" class="status-card" style="text-align:left;cursor:pointer;display:grid;gap:var(--space-xs);" onclick="navigateTo('clientes')">
+            <span class="kicker">Clientes</span>
+            <span class="tabular-num" style="font-size:var(--display-size);color:var(--primary);">${totalClients}</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">estabelecimentos cadastrados</span>
+          </button>
+          <button type="button" class="status-card" data-status="${openVisits > 0 ? `warn` : ``}" style="text-align:left;cursor:pointer;display:grid;gap:var(--space-xs);" onclick="navigateTo('visitas')">
+            <span class="kicker">Em andamento</span>
+            <span class="tabular-num" style="font-size:var(--display-size);color:var(--on-surface);">${openVisits}</span>
+            <span style="font-size:0.875rem;color:var(--on-surface-variant);">visitas abertas</span>
+          </button>
+        </section>
+
+        <section style="display:grid;gap:var(--space-sm);" aria-label="Últimas visitas">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <h2 class="title-card">Últimas visitas</h2>
+            <button type="button" class="btn-link" onclick="navigateTo('visitas')">ver todas</button>
+          </div>
+          ${visitsListHtml}
+        </section>
+      `;
+    }
+
+    /* ---------- 2. TELA NOVA VISITA / CADASTRO RÁPIDO ---------- */
+    function renderNovoClienteVisitaView() {
+      const clientOptions = appState.clients.map(c =>
+        `<option value="${c.id}">${escapeHtml(c.nome)} (${escapeHtml(c.segmento)})</option>`
+      ).join(``);
+
+      return `
+        <div style="display:flex;align-items:center;gap:var(--space-sm);">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('inicio')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Voltar
+          </button>
+          <h1 class="title-section">Nova visita guiada · RDC 216</h1>
+        </div>
+
+        ${appState.clients.length > 0 ? `
+          <section class="status-card" style="display:grid;gap:var(--space-md);">
+            <h2 class="title-card">1. Iniciar para cliente já cadastrado</h2>
+            <form onsubmit="handleStartVisitExisting(event)" class="form-row-2">
+              <div class="field">
+                <label class="field-label" for="existing-client-select">Estabelecimento</label>
+                <select id="existing-client-select" class="select" required>
+                  ${clientOptions}
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="existing-visit-type">Tipo de visita</label>
+                <select id="existing-visit-type" class="select">
+                  <option value="Diagnóstico inicial">Diagnóstico inicial</option>
+                  <option value="Acompanhamento mensal">Acompanhamento mensal</option>
+                  <option value="Pré-auditoria sanitária">Pré-auditoria sanitária</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="clipboard-list" aria-hidden="true"></i>
+                Abrir checklist
+              </button>
+            </form>
+          </section>
+        ` : ``}
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <div style="display:grid;gap:var(--space-xs);">
+            <h2 class="title-card">${appState.clients.length > 0 ? `2. Ou cadastrar novo estabelecimento` : `Cadastrar estabelecimento e iniciar visita`}</h2>
+            <p class="lede">Preencha os dados básicos para abrir o checklist em blocos com cálculo automático e plano 5W2H.</p>
+          </div>
+
+          <form onsubmit="handleCreateClientAndVisit(event)" class="form-grid">
+            <div class="field">
+              <label class="field-label" for="new-client-name">Nome do estabelecimento / Razão social *</label>
+              <input id="new-client-name" class="input" type="text" required placeholder="Ex: Padaria e Confeitaria Pão Dourado">
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label class="field-label" for="new-client-segment">Segmento *</label>
+                <select id="new-client-segment" class="select" required>
+                  <option value="Restaurante">Restaurante</option>
+                  <option value="Padaria e Confeitaria">Padaria e Confeitaria</option>
+                  <option value="Lanchonete / Cafeteria">Lanchonete / Cafeteria</option>
+                  <option value="Cozinha Industrial">Cozinha Industrial</option>
+                  <option value="Mercado / Açougue">Mercado / Açougue</option>
+                  <option value="Dark Kitchen / Delivery">Dark Kitchen / Delivery</option>
+                  <option value="Outro">Outro serviço de alimentação</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="new-client-city">Cidade / UF</label>
+                <input id="new-client-city" class="input" type="text" placeholder="Ex: São Paulo / SP">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label class="field-label" for="new-client-resp">Responsável no local</label>
+                <input id="new-client-resp" class="input" type="text" placeholder="Ex: Carlos Mendes (Gerente)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="new-visit-date">Data da visita</label>
+                <input id="new-visit-date" class="input" type="date" value="${getTodayIso()}">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="new-visit-type">Finalidade da visita</label>
+              <select id="new-visit-type" class="select">
+                <option value="Diagnóstico inicial">Diagnóstico inicial</option>
+                <option value="Acompanhamento mensal">Acompanhamento mensal</option>
+                <option value="Pré-auditoria sanitária">Pré-auditoria sanitária</option>
+              </select>
+            </div>
+
+            <div id="novo-cliente-msg" style="color:var(--error);font-size:0.875rem;font-weight:700;"></div>
+
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                Iniciar checklist RDC 216
+              </button>
+              <button type="button" class="btn btn-subtle" onclick="navigateTo('inicio')">Cancelar</button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    /* ---------- 3. TELA CHECKLIST VISITA GUIADA RDC 216 ---------- */
+    function renderVisitaChecklistView() {
+      const visit = appState.visits.find(v => v.id === activeVisitId);
+      if (!visit) {
+        return `
+          <div class="card" style="display:grid;gap:var(--space-md);justify-items:start;">
+            <h1 class="title-section">Visita não encontrada</h1>
+            <p class="lede">Selecione uma visita existente ou inicie uma nova inspeção RDC 216.</p>
+            <button type="button" class="btn btn-primary" onclick="navigateTo('visitas')">Ver visitas</button>
+          </div>
+        `;
+      }
+
+      const client = appState.clients.find(c => c.id === visit.clientId);
+      const stats = computeVisitStats(visit);
+      const ncActions = getNcActionsForVisit(visit);
+      const pctText = stats.pct !== null ? `${stats.pct}%` : `—`;
+      const progressWidth = stats.pct !== null ? stats.pct : 0;
+      const barStatus = stats.semaforo === `verde` ? `ok` : stats.semaforo === `amarelo` ? `warn` : stats.semaforo === `vermelho` ? `alert` : ``;
+
+      const blockPills = `
+        <div class="pill-row" role="group" aria-label="Filtro de blocos">
+          <button type="button" class="filter-pill ${activeBlockFilter === `all` ? `is-active` : ``}" onclick="setBlockFilter('all')">
+            Todos (${stats.total})
+          </button>
+          <button type="button" class="filter-pill ${activeBlockFilter === `nc` ? `is-active` : ``}" onclick="setBlockFilter('nc')">
+            Só NCs (${stats.nc})
+          </button>
+          <button type="button" class="filter-pill ${activeBlockFilter === `pending` ? `is-active` : ``}" onclick="setBlockFilter('pending')">
+            Pendentes (${stats.total - stats.answered})
+          </button>
+          ${RDC_BLOCKS.map((b, idx) => {
+            const bs = stats.blockStats[idx];
+            return `
+              <button type="button" class="filter-pill ${activeBlockFilter === b.id ? `is-active` : ``}" onclick="setBlockFilter('${b.id}')">
+                Bloco ${b.numero} (${bs.answered}/${bs.total})
+              </button>
+            `;
+          }).join(``)}
+        </div>
+      `;
+
+      let subContent = ``;
+
+      if (activeVisitSubtab === `checklist`) {
+        const blocksToRender = RDC_BLOCKS.filter(b => {
+          if (activeBlockFilter.startsWith(`b`)) return b.id === activeBlockFilter;
+          return true;
+        });
+
+        let renderedAny = false;
+        const blocksHtml = blocksToRender.map((block) => {
+          const filteredItems = block.itens.filter(item => {
+            const ans = visit.answers[item.id];
+            if (activeBlockFilter === `nc`) return ans === `NC`;
+            if (activeBlockFilter === `pending`) return !ans;
+            return true;
+          });
+
+          if (filteredItems.length === 0) return ``;
+          renderedAny = true;
+          const bs = stats.blockStats.find(x => x.id === block.id);
+          const blockPctChip = bs && bs.pct !== null
+            ? `<span class="chip" data-status="${bs.pct >= 76 ? `ok` : bs.pct >= 51 ? `warn` : `alert`}">${bs.pct}%</span>`
+            : `<span class="chip" data-status="neutral">${bs.answered}/${bs.total}</span>`;
+
+          const itemsHtml = filteredItems.map(item => {
+            const ans = visit.answers[item.id] || ``;
+            const ov = (visit.actions && visit.actions[item.id]) ? visit.actions[item.id] : {};
+            const isNc = ans === `NC`;
+
+            return `
+              <div class="checklist-item" data-answer="${ans}">
+                <div class="checklist-item-top">
+                  <div class="checklist-item-text">
+                    <span class="item-code">${item.id} · ${block.referencia}</span>
+                    <p style="font-weight:700;color:var(--on-surface);">${escapeHtml(item.texto)}</p>
+                  </div>
+                  <div class="cna-group" role="group" aria-label="Avaliação do item ${item.id}">
+                    <button type="button" class="cna-btn ${ans === `C` ? `is-selected` : ``}" data-val="C" aria-pressed="${ans === `C`}" onclick="setChecklistAnswer('${visit.id}', '${item.id}', 'C')">C</button>
+                    <button type="button" class="cna-btn ${ans === `NC` ? `is-selected` : ``}" data-val="NC" aria-pressed="${ans === `NC`}" onclick="setChecklistAnswer('${visit.id}', '${item.id}', 'NC')">NC</button>
+                    <button type="button" class="cna-btn ${ans === `NA` ? `is-selected` : ``}" data-val="NA" aria-pressed="${ans === `NA`}" onclick="setChecklistAnswer('${visit.id}', '${item.id}', 'NA')">NA</button>
+                  </div>
+                </div>
+
+                ${isNc ? `
+                  <div class="nc-drawer">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                      <strong style="font-size:0.875rem;color:var(--error);display:inline-flex;align-items:center;gap:var(--space-xs);">
+                        <i data-lucide="triangle-alert" aria-hidden="true"></i>
+                        Plano 5W2H automático gerado para esta Não Conformidade
+                      </strong>
+                      <span class="chip" data-status="alert">Prazo: ${escapeHtml(ov.when || item.acao5w2h.when)}</span>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="obs-${item.id}">Evidência / Observação em campo</label>
+                      <input id="obs-${item.id}" class="input" type="text" value="${escapeHtml(ov.observacao || ``)}" placeholder="Descreva o que foi encontrado na cozinha (ex: ralo da área de cocção sem tampa)" onchange="updateNcField('${visit.id}', '${item.id}', 'observacao', this.value)">
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="what-${item.id}">O quê fazer (Ação corretiva)</label>
+                      <input id="what-${item.id}" class="input" type="text" value="${escapeHtml(ov.what || item.acao5w2h.what)}" onchange="updateNcField('${visit.id}', '${item.id}', 'what', this.value)">
+                    </div>
+                    <div class="form-row-2">
+                      <div class="field">
+                        <label class="field-label" for="who-${item.id}">Quem (Responsável)</label>
+                        <input id="who-${item.id}" class="input" type="text" value="${escapeHtml(ov.who || item.acao5w2h.who)}" onchange="updateNcField('${visit.id}', '${item.id}', 'who', this.value)">
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="when-${item.id}">Quando (Prazo)</label>
+                        <select id="when-${item.id}" class="select" onchange="updateNcField('${visit.id}', '${item.id}', 'when', this.value)">
+                          ${[`Imediato (24h)`, `48 horas`, `7 dias`, `15 dias`, `30 dias`].map(opt => {
+                            const current = ov.when || item.acao5w2h.when;
+                            return `<option value="${opt}" ${current === opt ? `selected` : ``}>${opt}</option>`;
+                          }).join(``)}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                ` : ``}
+              </div>
+            `;
+          }).join(``);
+
+          return `
+            <section style="display:grid;gap:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;padding-top:var(--space-sm);">
+                <div>
+                  <div class="kicker">Bloco ${block.numero} de ${RDC_BLOCKS.length} · ${block.referencia}</div>
+                  <h2 class="title-card">${block.titulo}</h2>
+                </div>
+                ${blockPctChip}
+              </div>
+              ${itemsHtml}
+            </section>
+          `;
+        }).join(``);
+
+        subContent = `
+          ${blockPills}
+          ${renderedAny ? blocksHtml : `
+            <div class="card" style="text-align:center;display:grid;gap:var(--space-sm);justify-items:center;">
+              <p class="lede">Nenhum item encontrado com este filtro.</p>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="setBlockFilter('all')">Mostrar todos os blocos</button>
+            </div>
+          `}
+        `;
+      } else {
+        // Subtab 5W2H
+        if (ncActions.length === 0) {
+          subContent = `
+            <div class="card" style="text-align:center;display:grid;gap:var(--space-sm);justify-items:center;">
+              <i data-lucide="circle-check" aria-hidden="true" style="color:var(--tertiary);"></i>
+              <h2 class="title-card">Nenhuma Não Conformidade marcada ainda</h2>
+              <p class="lede">Sempre que você marcar um item como <strong>NC</strong> no checklist, o plano de ação 5W2H é gerado automaticamente aqui.</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="setVisitSubtab('checklist')">Voltar para o checklist</button>
+            </div>
+          `;
+        } else {
+          subContent = `
+            <div class="callout-info">
+              <strong>Plano de Ação 5W2H Automático (${ncActions.length} ações)</strong> — Todos os campos podem ser ajustados abaixo antes de gerar o relatório final.
+            </div>
+            <div style="display:grid;gap:var(--space-md);">
+              ${ncActions.map((act, index) => `
+                <div class="status-card" data-status="alert" style="display:grid;gap:var(--space-sm);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                    <span class="chip" data-status="alert">Ação #${index + 1} · Item ${act.itemId}</span>
+                    <span class="chip" data-status="warn">Prazo: ${escapeHtml(act.when)}</span>
+                  </div>
+                  <div style="font-size:0.875rem;color:var(--on-surface-variant);">
+                    <strong>${escapeHtml(act.blockTitulo)}:</strong> ${escapeHtml(act.itemTexto)}
+                  </div>
+                  ${act.observacao ? `<div style="font-size:0.875rem;"><strong>Evidência:</strong> ${escapeHtml(act.observacao)}</div>` : ``}
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label class="field-label" for="w5-what-${act.itemId}">O quê (What)</label>
+                      <input id="w5-what-${act.itemId}" class="input" type="text" value="${escapeHtml(act.what)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'what', this.value)">
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="w5-why-${act.itemId}">Por quê (Why)</label>
+                      <input id="w5-why-${act.itemId}" class="input" type="text" value="${escapeHtml(act.why)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'why', this.value)">
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label class="field-label" for="w5-where-${act.itemId}">Onde (Where)</label>
+                      <input id="w5-where-${act.itemId}" class="input" type="text" value="${escapeHtml(act.where)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'where', this.value)">
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="w5-who-${act.itemId}">Quem (Who)</label>
+                      <input id="w5-who-${act.itemId}" class="input" type="text" value="${escapeHtml(act.who)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'who', this.value)">
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label class="field-label" for="w5-how-${act.itemId}">Como (How)</label>
+                      <input id="w5-how-${act.itemId}" class="input" type="text" value="${escapeHtml(act.how)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'how', this.value)">
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="w5-cost-${act.itemId}">Quanto custa (How much)</label>
+                      <input id="w5-cost-${act.itemId}" class="input" type="text" value="${escapeHtml(act.howMuch)}" onchange="updateNcField('${visit.id}', '${act.itemId}', 'howMuch', this.value)">
+                    </div>
+                  </div>
+                </div>
+              `).join(``)}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);">
+            <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('visitas')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Visitas
+            </button>
+            <div>
+              <h1 class="title-card">${escapeHtml(client ? client.nome : `Estabelecimento`)}</h1>
+              <div class="kicker">${escapeHtml(visit.tipo)} · ${formatDateBr(visit.data)}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="finalizeAndOpenReport('${visit.id}')">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            Finalizar e ver relatório
+          </button>
+        </div>
+
+        <section class="status-card" data-status="${barStatus}" style="display:grid;gap:var(--space-sm);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-md);flex-wrap:wrap;">
+            <div>
+              <div class="kicker">Conformidade em tempo real (C / C + NC)</div>
+              <div style="display:flex;align-items:baseline;gap:var(--space-sm);">
+                <span class="tabular-num" style="font-size:2rem;color:var(--on-surface);">${pctText}</span>
+                <span class="chip" data-status="${stats.chipStatus}">${stats.semaforoLabel}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;font-size:0.875rem;">
+              <span class="chip">C: ${stats.c}</span>
+              <span class="chip" data-status="alert">NC: ${stats.nc}</span>
+              <span class="chip" data-status="neutral">NA: ${stats.na}</span>
+              <span class="chip" data-status="info">${stats.answered}/${stats.total} avaliados</span>
+            </div>
+          </div>
+
+          <div class="meter-track" role="progressbar" aria-valuenow="${progressWidth}" aria-valuemin="0" aria-valuemax="100">
+            <div class="meter-fill" data-semaforo="${stats.semaforo}" style="width:${progressWidth}%;"></div>
+          </div>
+
+          <div class="semaforo-grid">
+            <div class="semaforo-pill ${stats.semaforo === `verde` ? `is-active` : ``}" data-tone="verde">Verde · ≥ 76% (Adequado)</div>
+            <div class="semaforo-pill ${stats.semaforo === `amarelo` ? `is-active` : ``}" data-tone="amarelo">Amarelo · 51–75% (Atenção)</div>
+            <div class="semaforo-pill ${stats.semaforo === `vermelho` ? `is-active` : ``}" data-tone="vermelho">Vermelho · ≤ 50% (Crítico)</div>
+          </div>
+        </section>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn ${activeVisitSubtab === `checklist` ? `is-active` : ``}" role="tab" aria-selected="${activeVisitSubtab === `checklist`}" onclick="setVisitSubtab('checklist')">
+            <i data-lucide="list-checks" aria-hidden="true"></i>
+            Checklist por bloco
+          </button>
+          <button type="button" class="tab-btn ${activeVisitSubtab === `5w2h` ? `is-active` : ``}" role="tab" aria-selected="${activeVisitSubtab === `5w2h`}" onclick="setVisitSubtab('5w2h')">
+            <i data-lucide="clipboard-list" aria-hidden="true"></i>
+            Plano de ação 5W2H (${ncActions.length})
+          </button>
+        </div>
+
+        ${subContent}
+
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+          <div>
+            <strong>Pronta para sair da cozinha?</strong>
+            <div style="font-size:0.875rem;color:var(--on-surface-variant);">Gere o relatório com semáforo, gráfico por bloco e plano 5W2H.</div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="finalizeAndOpenReport('${visit.id}')">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            Gerar relatório final
+          </button>
+        </div>
+      `;
+    }
+
+    /* ---------- 4. TELA RELATÓRIO TÉCNICO & PDF ---------- */
+    function renderBlockBarChartSvg(blockStats) {
+      const width = 620;
+      const rowH = 30;
+      const padLeft = 175;
+      const padRight = 54;
+      const plotW = width - padLeft - padRight;
+      const height = blockStats.length * rowH + 36;
+      const targetX = padLeft + (plotW * 0.76);
+
+      const rows = blockStats.map((bs, idx) => {
+        const y = 18 + idx * rowH;
+        const pct = bs.pct !== null ? bs.pct : 0;
+        const barW = (plotW * pct) / 100;
+        const fill = bs.pct === null ? `var(--data-context)` : bs.pct >= 76 ? `var(--tertiary)` : bs.pct >= 51 ? `var(--data-3)` : `var(--error)`;
+        const labelShort = `B${bs.numero} · ${bs.titulo.slice(0, 20)}${bs.titulo.length > 20 ? `…` : ``}`;
+        const valText = bs.pct !== null ? `${bs.pct}%` : `—`;
+
+        return `
+          <text x="${padLeft - 8}" y="${y + 14}" text-anchor="end" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">${escapeHtml(labelShort)}</text>
+          <rect x="${padLeft}" y="${y + 3}" width="${plotW}" height="14" rx="3" fill="var(--surface-container-low)"/>
+          <rect x="${padLeft}" y="${y + 3}" width="${barW}" height="14" rx="3" fill="${fill}"/>
+          <text x="${padLeft + plotW + 8}" y="${y + 14}" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">${valText}</text>
+        `;
+      }).join(``);
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Desempenho por bloco RDC 216 com faixa meta acima de 76%">
+          <rect class="range-band" x="${targetX}" y="10" width="${padLeft + plotW - targetX}" height="${blockStats.length * rowH + 10}" rx="3"/>
+          <line x1="${targetX}" y1="10" x2="${targetX}" y2="${blockStats.length * rowH + 20}" stroke="var(--tertiary)" stroke-dasharray="4 3" stroke-width="1.5"/>
+          <text x="${targetX + 4}" y="12" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--secondary)">Meta ≥ 76%</text>
+          ${rows}
+        </svg>
+      `;
+    }
+
+    function renderRelatorioView() {
+      const visit = appState.visits.find(v => v.id === activeVisitId);
+      if (!visit) {
+        return `<div class="card"><p>Visita não encontrada.</p><button type="button" class="btn btn-primary" onclick="navigateTo('visitas')">Voltar</button></div>`;
+      }
+      const client = appState.clients.find(c => c.id === visit.clientId);
+      const stats = computeVisitStats(visit);
+      const ncActions = getNcActionsForVisit(visit);
+      const prof = appState.profile;
+      const hasProfile = Boolean(prof.nome && prof.nome.trim());
+      const barStatus = stats.semaforo === `verde` ? `ok` : stats.semaforo === `amarelo` ? `warn` : stats.semaforo === `vermelho` ? `alert` : ``;
+
+      return `
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('visita', '${visit.id}')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Editar checklist
+          </button>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+              <i data-lucide="printer" aria-hidden="true"></i>
+              Imprimir / Salvar PDF
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportReportTxt('${visit.id}')">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Baixar .TXT
+            </button>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="export5W2HCsv('${visit.id}')">
+              <i data-lucide="download" aria-hidden="true"></i>
+              5W2H (.CSV)
+            </button>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="copyReportWhatsapp('${visit.id}')">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              Copiar resumo
+            </button>
+          </div>
+        </div>
+
+        ${!hasProfile ? `
+          <div class="callout-warn no-print" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+            <span>Seu nome, CRN e logo ainda não foram preenchidos para o cabeçalho do relatório.</span>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('perfil')">Preencher perfil</button>
+          </div>
+        ` : ``}
+
+        <article class="card" style="display:grid;gap:var(--space-lg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;border-bottom:var(--card-border);padding-bottom:var(--space-md);">
+            <div style="display:flex;align-items:center;gap:var(--space-md);">
+              ${renderConsultantLogoSvg(prof, 56)}
+              <div>
+                <div class="kicker">Relatório Técnico de Visita · RDC 216/2004</div>
+                <h1 class="title-section">${escapeHtml(hasProfile ? prof.nome : `Consultoria em Boas Práticas`)}</h1>
+                <div style="font-size:0.875rem;color:var(--on-surface-variant);">
+                  ${escapeHtml(prof.especialidade || `Consultora de Alimentos`)}
+                  ${prof.crn ? ` · ${escapeHtml(prof.crn)}` : ``}
+                  ${prof.telefone ? ` · ${escapeHtml(prof.telefone)}` : ``}
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="chip" data-status="${visit.status === `concluida` ? `ok` : `info`}">${visit.status === `concluida` ? `Relatório finalizado` : `Prévia em andamento`}</span>
+              <div class="kicker" style="margin-top:var(--space-xs);">Data: ${formatDateBr(visit.data)}</div>
+            </div>
+          </div>
+
+          <div class="card-grid-2">
+            <div style="display:grid;gap:var(--space-xs);">
+              <span class="kicker">Estabelecimento avaliado</span>
+              <strong class="title-card">${escapeHtml(client ? client.nome : `Estabelecimento`)}</strong>
+              <span style="font-size:0.875rem;color:var(--on-surface-variant);">${escapeHtml(client ? client.segmento : ``)}${client && client.cidade ? ` · ${escapeHtml(client.cidade)}` : ``}</span>
+              ${client && client.responsavel ? `<span style="font-size:0.875rem;color:var(--on-surface-variant);">Responsável no local: ${escapeHtml(client.responsavel)}</span>` : ``}
+              <span style="font-size:0.875rem;color:var(--on-surface-variant);">Tipo: ${escapeHtml(visit.tipo)}</span>
+            </div>
+
+            <div class="status-card" data-status="${barStatus}" style="box-shadow:none;">
+              <div class="kicker">Índice geral de conformidade</div>
+              <div style="display:flex;align-items:baseline;gap:var(--space-sm);margin:var(--space-xs) 0;">
+                <span class="tabular-num" style="font-size:2.25rem;color:var(--on-surface);">${stats.pct !== null ? `${stats.pct}%` : `—`}</span>
+                <span class="chip" data-status="${stats.chipStatus}">${stats.semaforoLabel}</span>
+              </div>
+              <div style="font-size:0.875rem;color:var(--on-surface-variant);">
+                Conformes: <strong>${stats.c}</strong> · Não Conformes: <strong>${stats.nc}</strong> · Não Aplicáveis: <strong>${stats.na}</strong>
+              </div>
+            </div>
+          </div>
+
+          <section style="display:grid;gap:var(--space-sm);">
+            <h2 class="title-card">Desempenho por bloco da RDC 216</h2>
+            <div class="chart-box" style="min-height:240px;">
+              ${renderBlockBarChartSvg(stats.blockStats)}
+            </div>
+          </section>
+
+          <section style="display:grid;gap:var(--space-sm);">
+            <h2 class="title-card">Plano de Ação 5W2H (${ncActions.length} itens não conformes)</h2>
+            ${ncActions.length === 0 ? `
+              <div class="callout-info">Nenhuma não conformidade registrada nesta inspeção. Parabéns à equipe pela manutenção das Boas Práticas!</div>
+            ` : `
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Item / Local</th>
+                      <th>O quê (What) &amp; Como (How)</th>
+                      <th>Por quê (Why)</th>
+                      <th>Quem (Who)</th>
+                      <th>Quando (When)</th>
+                      <th>Quanto</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${ncActions.map(act => `
+                      <tr>
+                        <td>
+                          <strong>${act.itemId}</strong><br>
+                          <span style="color:var(--on-surface-variant);font-size:0.8125rem;">${escapeHtml(act.where)}</span>
+                        </td>
+                        <td>
+                          <strong>${escapeHtml(act.what)}</strong>
+                          ${act.observacao ? `<div style="color:var(--error);font-size:0.8125rem;margin-top:var(--space-2xs);">Achado: ${escapeHtml(act.observacao)}</div>` : ``}
+                          <div style="color:var(--on-surface-variant);font-size:0.8125rem;margin-top:var(--space-2xs);">Como: ${escapeHtml(act.how)}</div>
+                        </td>
+                        <td>${escapeHtml(act.why)}</td>
+                        <td>${escapeHtml(act.who)}</td>
+                        <td><span class="chip" data-status="${act.when.includes(`Imediato`) ? `alert` : `warn`}">${escapeHtml(act.when)}</span></td>
+                        <td>${escapeHtml(act.howMuch)}</td>
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+
+          <section style="display:grid;gap:var(--space-xs);">
+            <label class="field-label" for="report-notes">Considerações finais da consultora</label>
+            <textarea id="report-notes" class="textarea" placeholder="Registre orientações complementares, elogios à equipe ou data prevista para retorno..." onchange="updateVisitNotes('${visit.id}', this.value)">${escapeHtml(visit.notes || ``)}</textarea>
+          </section>
+        </article>
+      `;
+    }
+
+    /* ---------- 5. TELA SIMULADO CVS 3/2026 (SÃO PAULO) ---------- */
+    function renderSimuladoCvsView() {
+      const daysLeft = getDaysUntilCvs2027();
+      const answers = appState.simulado.answers || {};
+      let atende = 0;
+      let ajustar = 0;
+      let critico = 0;
+
+      CVS_SIMULADO_ITENS.forEach(item => {
+        const a = answers[item.id];
+        if (a === `atende`) atende++;
+        else if (a === `ajustar`) ajustar++;
+        else if (a === `critico`) critico++;
+      });
+
+      const total = CVS_SIMULADO_ITENS.length;
+      const answered = atende + ajustar + critico;
+      const score = answered > 0 ? Math.round(((atende * 1 + ajustar * 0.5) / answered) * 100) : null;
+      const semaforo = score === null ? `neutro` : score >= 76 ? `verde` : score >= 51 ? `amarelo` : `vermelho`;
+      const chipStatus = score === null ? `info` : score >= 76 ? `ok` : score >= 51 ? `warn` : `alert`;
+      const pendencias = CVS_SIMULADO_ITENS.filter(i => answers[i.id] === `ajustar` || answers[i.id] === `critico`);
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);">
+            <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('inicio')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Início
+            </button>
+            <h1 class="title-section">Simulado CVS 3/2026 · São Paulo</h1>
+          </div>
+          <span class="chip" data-status="warn">Faltam ${daysLeft} dias para 01/02/2027</span>
+        </div>
+
+        <section class="callout-warn" style="display:grid;gap:var(--space-xs);">
+          <strong>Base normativa estadual (SP)</strong>
+          <span style="font-size:0.875rem;">
+            Portaria CVS nº 3/2026 (DOE-SP 06/07/2026); vigência adiada para 01/02/2027 pela Portaria CVS nº 9/2026. Até 31/01/2027 vale a CVS 5/2013. Válida só no Estado de São Paulo.
+          </span>
+        </section>
+
+        <section class="status-card" data-status="${semaforo === `verde` ? `ok` : semaforo === `amarelo` ? `warn` : semaforo === `vermelho` ? `alert` : ``}" style="display:grid;gap:var(--space-md);">
+          <div class="form-row-2">
+            <div class="field">
+              <label class="field-label" for="simulado-client-name">Estabelecimento simulado (opcional)</label>
+              <input id="simulado-client-name" class="input" type="text" value="${escapeHtml(appState.simulado.clientName || ``)}" placeholder="Ex: Restaurante Paulista Centro" onchange="updateSimuladoClient(this.value)">
+            </div>
+            <div style="display:grid;gap:var(--space-xs);">
+              <span class="kicker">Índice de prontidão pré-01/02/2027</span>
+              <div style="display:flex;align-items:baseline;gap:var(--space-sm);">
+                <span class="tabular-num" style="font-size:2rem;">${score !== null ? `${score}%` : `—`}</span>
+                <span class="chip" data-status="${chipStatus}">${answered}/${total} pontos avaliados</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="meter-track">
+            <div class="meter-fill" data-semaforo="${semaforo}" style="width:${score !== null ? score : 0}%;"></div>
+          </div>
+
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="chip">Atende: ${atende}</span>
+              <span class="chip" data-status="warn">Ajustar: ${ajustar}</span>
+              <span class="chip" data-status="alert">Crítico: ${critico}</span>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="resetSimulado(this)">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              Limpar simulado
+            </button>
+          </div>
+        </section>
+
+        <section style="display:grid;gap:var(--space-sm);">
+          ${CVS_SIMULADO_ITENS.map((item, idx) => {
+            const ans = answers[item.id] || ``;
+            const barState = ans === `atende` ? `C` : ans === `critico` ? `NC` : ans === `ajustar` ? `NA` : ``;
+            return `
+              <div class="checklist-item" data-answer="${barState}">
+                <div class="checklist-item-top">
+                  <div class="checklist-item-text">
+                    <span class="item-code">${idx + 1}. ${escapeHtml(item.eixo)}</span>
+                    <strong style="color:var(--on-surface);">${escapeHtml(item.titulo)}</strong>
+                    <span style="font-size:0.875rem;color:var(--on-surface-variant);">${escapeHtml(item.detalhe)}</span>
+                  </div>
+                  <div class="pill-row" role="group" aria-label="Status do item ${idx + 1}">
+                    <button type="button" class="filter-pill ${ans === `atende` ? `is-active` : ``}" onclick="setSimuladoAnswer('${item.id}', 'atende')">Atende</button>
+                    <button type="button" class="filter-pill ${ans === `ajustar` ? `is-active` : ``}" onclick="setSimuladoAnswer('${item.id}', 'ajustar')">Ajustar até 01/02</button>
+                    <button type="button" class="filter-pill ${ans === `critico` ? `is-active` : ``}" onclick="setSimuladoAnswer('${item.id}', 'critico')">Crítico</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join(``)}
+        </section>
+
+        ${pendencias.length > 0 ? `
+          <section class="status-card" data-status="warn" style="display:grid;gap:var(--space-sm);">
+            <h2 class="title-card">Roteiro de adequação prioritária (${pendencias.length} frentes)</h2>
+            <ul style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-xs);">
+              ${pendencias.map(p => `
+                <li>
+                  <strong>[${answers[p.id] === `critico` ? `CRÍTICO` : `AJUSTAR`}] ${escapeHtml(p.eixo)}:</strong> ${escapeHtml(p.titulo)}
+                </li>
+              `).join(``)}
+            </ul>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportSimuladoTxt()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                Baixar roteiro de adequação (.TXT)
+              </button>
+            </div>
+          </section>
+        ` : ``}
+      `;
+    }
+
+    /* ---------- 6. TELA PERFIL DA CONSULTORA ---------- */
+    function renderPerfilView() {
+      const p = appState.profile;
+
+      return `
+        <div style="display:flex;align-items:center;gap:var(--space-sm);">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('inicio')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Voltar
+          </button>
+          <h1 class="title-section">Meu perfil profissional</h1>
+        </div>
+
+        <div class="callout-info">
+          Preencha seu nome, CRN e logo. Essas informações aparecem automaticamente no cabeçalho dos seus relatórios técnicos.
+        </div>
+
+        <div class="card-wrapper">
+          <div class="adaptive-split">
+            <form onsubmit="handleSaveProfile(event)" class="card form-grid">
+              <div class="field">
+                <label class="field-label" for="prof-nome">Nome completo *</label>
+                <input id="prof-nome" class="input" type="text" required value="${escapeHtml(p.nome)}" placeholder="Ex: Dra. Mariana Oliveira">
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label class="field-label" for="prof-crn">Registro (CRN / Conselho)</label>
+                  <input id="prof-crn" class="input" type="text" value="${escapeHtml(p.crn)}" placeholder="Ex: CRN-3 45821">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="prof-esp">Título / Especialidade</label>
+                  <input id="prof-esp" class="input" type="text" value="${escapeHtml(p.especialidade)}" placeholder="Consultora de Alimentos">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label class="field-label" for="prof-tel">Telefone / WhatsApp</label>
+                  <input id="prof-tel" class="input" type="text" value="${escapeHtml(p.telefone)}" placeholder="(11) 99999-9999">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="prof-email">E-mail profissional</label>
+                  <input id="prof-email" class="input" type="email" value="${escapeHtml(p.email)}" placeholder="contato@consultoria.com.br">
+                </div>
+              </div>
+
+              <hr class="divider">
+
+              <div class="field">
+                <label class="field-label" for="prof-initials">Iniciais do logo (até 3 letras)</label>
+                <input id="prof-initials" class="input" type="text" maxlength="3" value="${escapeHtml(p.logoInitials)}" placeholder="Automático pelas iniciais do nome" oninput="previewProfileLogoField('logoInitials', this.value)">
+              </div>
+
+              <div class="field">
+                <span class="field-label">Estilo do emblema vetorial</span>
+                <div class="swatch-row">
+                  ${[
+                    { id: `shield-check`, label: `Escudo Sanitário` },
+                    { id: `leaf`, label: `Folha` },
+                    { id: `clipboard`, label: `Prancheta` },
+                    { id: `monogram`, label: `Monograma` }
+                  ].map(sym => `
+                    <button type="button" class="swatch-btn ${(p.logoSymbol || `shield-check`) === sym.id && !p.logoCustomSvg ? `is-active` : ``}" onclick="setProfileLogoSymbol('${sym.id}')">
+                      ${sym.label}
+                    </button>
+                  `).join(``)}
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Cor da marca</span>
+                <div class="swatch-row">
+                  ${[
+                    { id: `teal`, label: `Teal`, token: `var(--brand-teal)` },
+                    { id: `green`, label: `Verde`, token: `var(--brand-green)` },
+                    { id: `indigo`, label: `Índigo`, token: `var(--brand-indigo)` },
+                    { id: `amber`, label: `Âmbar`, token: `var(--brand-amber)` }
+                  ].map(c => `
+                    <button type="button" class="swatch-btn ${(p.logoColor || `teal`) === c.id ? `is-active` : ``}" onclick="setProfileLogoColor('${c.id}')">
+                      <span class="swatch-dot" style="background:${c.token};"></span>
+                      ${c.label}
+                    </button>
+                  `).join(``)}
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="prof-svg-file">Ou importar arquivo de logo vetorial (.SVG)</label>
+                <input id="prof-svg-file" class="input" type="file" accept=".svg,image/svg+xml" onchange="handleSvgLogoUpload(this)">
+                ${p.logoCustomSvg ? `
+                  <button type="button" class="btn btn-subtle btn-sm" style="width:fit-content;" onclick="clearCustomSvgLogo()">Remover SVG importado</button>
+                ` : ``}
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="check" aria-hidden="true"></i>
+                Salvar perfil
+              </button>
+            </form>
+
+            <aside class="status-card" style="display:grid;gap:var(--space-md);">
+              <span class="kicker">Prévia no cabeçalho do relatório</span>
+              <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--surface-container-low);border-radius:var(--rounded);border:var(--card-border);">
+                ${renderConsultantLogoSvg(p, 56)}
+                <div style="min-width:0;">
+                  <strong style="display:block;font-family:var(--font-headline);">${escapeHtml(p.nome || `Seu Nome Aqui`)}</strong>
+                  <span style="display:block;font-size:0.875rem;color:var(--on-surface-variant);">${escapeHtml(p.crn || `CRN-X 00000`)}</span>
+                  <span style="display:block;font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(p.especialidade || `Consultora de Alimentos`)}</span>
+                </div>
+              </div>
+              <p style="font-size:0.875rem;color:var(--on-surface-variant);">
+                Seu logo vetorial é salvo com segurança e renderizado com nitidez máxima na impressão em PDF.
+              </p>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- 7. TELA CLIENTES ---------- */
+    function renderClientesView() {
+      const segments = [`Todos`, `Restaurante`, `Padaria e Confeitaria`, `Lanchonete / Cafeteria`, `Cozinha Industrial`, `Mercado / Açougue`, `Dark Kitchen / Delivery`];
+      const q = clientSearchQuery.trim().toLowerCase();
+
+      const filtered = appState.clients.filter(c => {
+        const matchSeg = clientSegmentFilter === `Todos` || c.segmento === clientSegmentFilter;
+        const matchQ = !q || c.nome.toLowerCase().includes(q) || (c.cidade || ``).toLowerCase().includes(q) || c.segmento.toLowerCase().includes(q);
+        return matchSeg && matchQ;
+      });
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <div>
+            <h1 class="title-section">Clientes (${appState.clients.length})</h1>
+            <p class="lede">Estabelecimentos cadastrados e histórico de conformidade.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('novocliente/visita')">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            Novo cliente + visita
+          </button>
+        </div>
+
+        <div class="card" style="display:grid;gap:var(--space-md);">
+          <div class="field">
+            <label class="field-label" for="client-search">Buscar estabelecimento</label>
+            <input id="client-search" class="input" type="search" value="${escapeHtml(clientSearchQuery)}" placeholder="Digite nome, cidade ou segmento..." oninput="setClientSearch(this.value)">
+          </div>
+          <div class="pill-row">
+            ${segments.map(seg => `
+              <button type="button" class="filter-pill ${clientSegmentFilter === seg ? `is-active` : ``}" onclick="setClientSegment('${seg}')">${seg}</button>
+            `).join(``)}
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card" style="text-align:center;display:grid;gap:var(--space-sm);justify-items:center;">
+            <i data-lucide="store" aria-hidden="true" style="color:var(--primary);"></i>
+            <h2 class="title-card">${appState.clients.length === 0 ? `Nenhum cliente cadastrado ainda` : `Nenhum estabelecimento encontrado`}</h2>
+            <p class="lede">${appState.clients.length === 0 ? `Cadastre seu primeiro estabelecimento para iniciar um checklist guiado RDC 216.` : `Ajuste o filtro ou termo de busca.`}</p>
+            <button type="button" class="btn btn-primary" onclick="navigateTo('novocliente/visita')">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Cadastrar primeiro cliente
+            </button>
+          </div>
+        ` : `
+          <div style="display:grid;gap:var(--space-sm);">
+            ${filtered.map(c => {
+              const clientVisits = appState.visits.filter(v => v.clientId === c.id).sort((a, b) => (b.data || ``).localeCompare(a.data || ``));
+              const lastVisit = clientVisits[0];
+              const stats = lastVisit ? computeVisitStats(lastVisit) : null;
+              const statusAttr = stats && stats.semaforo === `verde` ? `ok` : stats && stats.semaforo === `amarelo` ? `warn` : stats && stats.semaforo === `vermelho` ? `alert` : ``;
+
+              return `
+                <div class="status-card" data-status="${statusAttr}" style="display:grid;gap:var(--space-sm);">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-md);flex-wrap:wrap;">
+                    <div style="display:grid;gap:var(--space-2xs);">
+                      <strong class="title-card">${escapeHtml(c.nome)}</strong>
+                      <span style="font-size:0.875rem;color:var(--on-surface-variant);">
+                        ${escapeHtml(c.segmento)}${c.cidade ? ` · ${escapeHtml(c.cidade)}` : ``}${c.responsavel ? ` · Resp.: ${escapeHtml(c.responsavel)}` : ``}
+                      </span>
+                      <span class="kicker">${clientVisits.length} visita(s) registrada(s)</span>
+                    </div>
+                    ${stats ? `
+                      <span class="chip" data-status="${stats.chipStatus}">
+                        Última: ${stats.pct !== null ? `${stats.pct}%` : `—`} (${stats.semaforo === `neutro` ? `Em aberto` : stats.semaforo.toUpperCase()})
+                      </span>
+                    ` : `<span class="chip" data-status="neutral">Sem visitas</span>`}
+                  </div>
+                  <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="startQuickVisitForClient('${c.id}')">
+                      <i data-lucide="plus" aria-hidden="true"></i>
+                      Nova visita
+                    </button>
+                    ${lastVisit ? `
+                      <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('${lastVisit.status === `concluida` ? `relatorio` : `visita`}', '${lastVisit.id}')">
+                        ${lastVisit.status === `concluida` ? `Último relatório` : `Continuar aberta`}
+                      </button>
+                    ` : ``}
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteClientInline('${c.id}', this)">
+                      <i data-lucide="trash-2" aria-hidden="true"></i>
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        `}
+      `;
+    }
+
+    /* ---------- 8. TELA VISITAS ---------- */
+    function renderVisitasView() {
+      const openCount = appState.visits.filter(v => v.status !== `concluida`).length;
+      const doneCount = appState.visits.filter(v => v.status === `concluida`).length;
+
+      const filtered = [...appState.visits]
+        .sort((a, b) => (b.updatedAt || ``).localeCompare(a.updatedAt || ``))
+        .filter(v => {
+          if (visitStatusFilter === `Em andamento`) return v.status !== `concluida`;
+          if (visitStatusFilter === `Concluídas`) return v.status === `concluida`;
+          return true;
+        });
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <div>
+            <h1 class="title-section">Visitas (${appState.visits.length})</h1>
+            <p class="lede">Acompanhe inspeções em andamento e relatórios concluídos.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('novocliente/visita')">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            Nova visita
+          </button>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="filter-pill ${visitStatusFilter === `Todas` ? `is-active` : ``}" onclick="setVisitStatusFilter('Todas')">Todas (${appState.visits.length})</button>
+          <button type="button" class="filter-pill ${visitStatusFilter === `Em andamento` ? `is-active` : ``}" onclick="setVisitStatusFilter('Em andamento')">Em andamento (${openCount})</button>
+          <button type="button" class="filter-pill ${visitStatusFilter === `Concluídas` ? `is-active` : ``}" onclick="setVisitStatusFilter('Concluídas')">Concluídas (${doneCount})</button>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card" style="text-align:center;display:grid;gap:var(--space-sm);justify-items:center;">
+            <i data-lucide="clipboard-list" aria-hidden="true" style="color:var(--primary);"></i>
+            <h2 class="title-card">Nenhuma visita nesta lista</h2>
+            <p class="lede">Toque em "Nova visita" para iniciar um checklist guiado RDC 216.</p>
+            <button type="button" class="btn btn-primary" onclick="navigateTo('novocliente/visita')">+ Nova visita</button>
+          </div>
+        ` : `
+          <div style="display:grid;gap:var(--space-sm);">
+            ${filtered.map(v => {
+              const client = appState.clients.find(c => c.id === v.clientId);
+              const stats = computeVisitStats(v);
+              const barAttr = stats.semaforo === `verde` ? `ok` : stats.semaforo === `amarelo` ? `warn` : stats.semaforo === `vermelho` ? `alert` : ``;
+
+              return `
+                <div class="status-card" data-status="${barAttr}" style="display:grid;gap:var(--space-sm);">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-md);flex-wrap:wrap;">
+                    <div style="display:grid;gap:var(--space-2xs);">
+                      <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                        <strong class="title-card">${escapeHtml(client ? client.nome : `Estabelecimento`)}</strong>
+                        <span class="chip" data-status="${v.status === `concluida` ? `ok` : `info`}">${v.status === `concluida` ? `Concluída` : `Em andamento`}</span>
+                      </div>
+                      <span style="font-size:0.875rem;color:var(--on-surface-variant);">
+                        ${escapeHtml(v.tipo)} · ${formatDateBr(v.data)} · ${stats.answered}/${stats.total} avaliados · ${stats.nc} NC(s)
+                      </span>
+                    </div>
+                    <span class="chip" data-status="${stats.chipStatus}">
+                      ${stats.pct !== null ? `${stats.pct}%` : `—`} · ${stats.semaforoLabel}
+                    </span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill" data-semaforo="${stats.semaforo}" style="width:${stats.pct !== null ? stats.pct : 0}%;"></div>
+                  </div>
+                  <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('visita', '${v.id}')">
+                      ${v.status === `concluida` ? `Editar checklist` : `Continuar checklist`}
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('relatorio', '${v.id}')">
+                      <i data-lucide="file-text" aria-hidden="true"></i>
+                      Ver relatório e 5W2H
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteVisitInline('${v.id}', this)">
+                      <i data-lucide="trash-2" aria-hidden="true"></i>
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        `}
+      `;
+    }
+
+    /* ---------- 9. TELA CONSULTORA PRO ---------- */
+    function renderProView() {
+      const monthlyRevenue = roiClients * roiTicket;
+      const hoursSaved = roiClients * 3;
+
+      let previewPanel = ``;
+      if (proPreviewTab === `agenda`) {
+        previewPanel = `
+          <div style="display:grid;gap:var(--space-sm);">
+            <div class="status-card" data-status="ok" style="box-shadow:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <strong>Seg, 14/12 · 09:00 — Padaria Sabor Real</strong>
+                <span class="chip">Visita mensal recorrente</span>
+              </div>
+              <span style="font-size:0.875rem;color:var(--on-surface-variant);">Revisar cumprimento de 4 ações 5W2H do bloco de Manipuladores.</span>
+            </div>
+            <div class="status-card" style="box-shadow:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <strong>Qua, 16/12 · 14:30 — Bistrô Vila Nova</strong>
+                <span class="chip" data-status="info">Pré-auditoria CVS</span>
+              </div>
+              <span style="font-size:0.875rem;color:var(--on-surface-variant);">Checagem de termômetros, etiquetas de fracionados e arquivo de ASOs.</span>
+            </div>
+          </div>
+        `;
+      } else if (proPreviewTab === `vencimentos`) {
+        previewPanel = `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Documento / Controle</th>
+                  <th>Vencimento</th>
+                  <th>Alerta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Padaria Sabor Real</td>
+                  <td>Certificado Desinsetização</td>
+                  <td>19/12/2026</td>
+                  <td><span class="chip" data-status="alert">Vence em 8 dias</span></td>
+                </tr>
+                <tr>
+                  <td>Restaurante Dona Maria</td>
+                  <td>Limpeza Caixa d'Água (Semestral)</td>
+                  <td>04/01/2027</td>
+                  <td><span class="chip" data-status="warn">Vence em 24 dias</span></td>
+                </tr>
+                <tr>
+                  <td>Empório Central</td>
+                  <td>ASO Equipe Cozinha (3 colaboradores)</td>
+                  <td>28/01/2027</td>
+                  <td><span class="chip">Em dia</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        previewPanel = `
+          <div class="status-card" data-status="ok" style="box-shadow:none;display:grid;gap:var(--space-sm);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <strong>Relatório Executivo Mensal · Evolução Trimestral</strong>
+              <span class="chip">PDF Consolidado</span>
+            </div>
+            <p style="font-size:0.875rem;color:var(--on-surface-variant);">
+              Compara automaticamente a evolução da % de conformidade entre visitas (ex: Out 64% → Nov 74% → Dez 85%), lista ações encerradas e entrega valor tangível para justificar sua mensalidade.
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="status-card" style="border-left-color:var(--data-4);display:grid;gap:var(--space-md);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <span class="chip" data-status="info">Consultora PRO</span>
+            <span class="kicker">Gestão completa de consultoria</span>
+          </div>
+          <h1 class="title-display">Todos os clientes, agenda, relatório mensal em PDF e avisos de vencimento</h1>
+          <p class="lede">
+            Enquanto o App Maleta Lite resolve a visita guiada e o relatório pontual na cozinha, o plano Consultora PRO organiza sua carteira recorrente inteira.
+          </p>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary" onclick="requestProAccess()">
+              <i data-lucide="award" aria-hidden="true"></i>
+              ${appState.proInterestRequested ? `Solicitação registrada na lista PRO` : `Quero ativar o Consultora PRO`}
+            </button>
+            ${appState.proInterestRequested ? `<span class="chip">Pré-cadastro salvo</span>` : ``}
+          </div>
+        </section>
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <h2 class="title-card">Prévia interativa dos módulos PRO</h2>
+          <div class="pill-row">
+            <button type="button" class="filter-pill ${proPreviewTab === `agenda` ? `is-active` : ``}" onclick="setProPreviewTab('agenda')">
+              <i data-lucide="calendar" aria-hidden="true"></i>
+              Agenda de visitas
+            </button>
+            <button type="button" class="filter-pill ${proPreviewTab === `vencimentos` ? `is-active` : ``}" onclick="setProPreviewTab('vencimentos')">
+              <i data-lucide="bell" aria-hidden="true"></i>
+              Avisos de vencimento
+            </button>
+            <button type="button" class="filter-pill ${proPreviewTab === `mensal` ? `is-active` : ``}" onclick="setProPreviewTab('mensal')">
+              <i data-lucide="file-text" aria-hidden="true"></i>
+              Relatório mensal PDF
+            </button>
+          </div>
+          ${previewPanel}
+        </section>
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <h2 class="title-card">Simulador de carteira recorrente</h2>
+          <div class="card-grid-2">
+            <div style="display:grid;gap:var(--space-md);">
+              <div class="field">
+                <label class="field-label" for="roi-clients-slider">Clientes ativos mensais: <strong id="roi-clients-val">${roiClients}</strong></label>
+                <input id="roi-clients-slider" type="range" min="1" max="25" value="${roiClients}" oninput="syncRoiClientsSlider(this.value)">
+              </div>
+              <div class="field">
+                <label class="field-label" for="roi-ticket-input">Honorário mensal médio (R$)</label>
+                <input id="roi-ticket-input" class="input" type="number" min="300" max="10000" step="100" value="${roiTicket}" oninput="syncRoiTicketInput(this.value)">
+              </div>
+            </div>
+            <div class="status-card" data-status="ok" style="box-shadow:none;display:grid;gap:var(--space-sm);">
+              <span class="kicker">Projeção mensal da sua consultoria</span>
+              <div class="tabular-num" id="roi-revenue-display" style="font-size:1.875rem;color:var(--secondary);">R$ ${monthlyRevenue.toLocaleString(`pt-BR`)}</div>
+              <div id="roi-hours-display" style="font-size:0.875rem;color:var(--on-surface-variant);">
+                Economia estimada de <strong>${hoursSaved} horas/mês</strong> digitando relatórios e controlando prazos.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Recurso</th>
+                <th>Maleta Lite</th>
+                <th>Consultora PRO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Checklist guiado RDC 216 (C / NC / NA)</td>
+                <td><span class="chip">Incluído</span></td>
+                <td><span class="chip">Incluído</span></td>
+              </tr>
+              <tr>
+                <td>Semáforo visual &amp; Plano 5W2H automático</td>
+                <td><span class="chip">Incluído</span></td>
+                <td><span class="chip">Incluído</span></td>
+              </tr>
+              <tr>
+                <td>Simulado CVS 3/2026 (São Paulo)</td>
+                <td><span class="chip">Incluído</span></td>
+                <td><span class="chip">Incluído</span></td>
+              </tr>
+              <tr>
+                <td>Carteira de clientes e histórico multi-visitas</td>
+                <td><span class="chip" data-status="neutral">Uso local</span></td>
+                <td><span class="chip">Ilimitado na nuvem</span></td>
+              </tr>
+              <tr>
+                <td>Agenda recorrente &amp; avisos de vencimento (ASO, pragas, caixa d'água)</td>
+                <td><span class="chip" data-status="neutral">—</span></td>
+                <td><span class="chip">Incluído</span></td>
+              </tr>
+              <tr>
+                <td>Relatório mensal consolidado em PDF</td>
+                <td><span class="chip" data-status="neutral">—</span></td>
+                <td><span class="chip">Incluído</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    /* ---------- 10. TELA MAIS ---------- */
+    function renderMaisView() {
+      return `
+        <h1 class="title-section">Mais opções e ferramentas</h1>
+
+        <div style="display:grid;gap:var(--space-sm);">
+          <button type="button" class="action-tile" onclick="navigateTo('perfil')">
+            <div class="action-tile-main">
+              <div class="icon-circle" aria-hidden="true"><i data-lucide="user"></i></div>
+              <div>
+                <strong style="display:block;">Meu Perfil (Nome, CRN e Logo)</strong>
+                <span style="font-size:0.875rem;color:var(--on-surface-variant);">Personalize os dados que saem no relatório.</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="action-tile" onclick="navigateTo('simulado')">
+            <div class="action-tile-main">
+              <div class="icon-circle" data-variant="warn" aria-hidden="true"><i data-lucide="flask-conical"></i></div>
+              <div>
+                <strong style="display:block;">Simulado CVS 3/2026 · São Paulo</strong>
+                <span style="font-size:0.875rem;color:var(--on-surface-variant);">Diagnóstico para vigência em 01/02/2027.</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="action-tile" onclick="navigateTo('guia-rdc216')">
+            <div class="action-tile-main">
+              <div class="icon-circle" aria-hidden="true"><i data-lucide="info"></i></div>
+              <div>
+                <strong style="display:block;">Guia de Cálculo, Semáforo e 5W2H</strong>
+                <span style="font-size:0.875rem;color:var(--on-surface-variant);">Entenda a fórmula de % e as faixas Verde, Amarelo e Vermelho.</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="action-tile" onclick="navigateTo('sobre')">
+            <div class="action-tile-main">
+              <div class="icon-circle" aria-hidden="true"><i data-lucide="shield-check"></i></div>
+              <div>
+                <strong style="display:block;">Sobre o App Maleta Lite</strong>
+                <span style="font-size:0.875rem;color:var(--on-surface-variant);">Referências normativas RDC 216 e CVS 3/2026.</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <h2 class="title-card">Dados salvos e backup</h2>
+          <p class="lede">Seus clientes, visitas e perfil ficam salvos automaticamente neste ambiente.</p>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn btn-subtle btn-sm" onclick="loadDemoData()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              Carregar dados de exemplo
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupJson()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Exportar backup (.JSON)
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllAppData(this)">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              Zerar todos os dados
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- 11. TELAS SECUNDÁRIAS: GUIA RDC 216 & SOBRE ---------- */
+    function renderGuiaRdcView() {
+      return `
+        <div style="display:flex;align-items:center;gap:var(--space-sm);">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('mais')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Voltar
+          </button>
+          <h1 class="title-section">Guia de Cálculo, Semáforo e 5W2H</h1>
+        </div>
+
+        <section class="status-card" style="display:grid;gap:var(--space-sm);">
+          <h2 class="title-card">Fórmula da % de Conformidade</h2>
+          <p class="lede">
+            Os itens marcados como <strong>NA (Não Aplicável)</strong> não entram no denominador, garantindo que o estabelecimento seja avaliado apenas pelo que de fato se aplica à sua operação:
+          </p>
+          <div class="callout-info" style="font-family:var(--font-headline);font-weight:700;">
+            % de Conformidade = (Itens C ÷ (Itens C + Itens NC)) × 100
+          </div>
+        </section>
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <h2 class="title-card">Semáforo Visual (Referência sanitária)</h2>
+          <div class="status-card" data-status="ok" style="box-shadow:none;">
+            <strong>Verde · ≥ 76% (Grupo 1 — Adequado)</strong>
+            <p style="font-size:0.875rem;color:var(--on-surface-variant);">Boas práticas atendidas de forma satisfatória. Manter rotina preventiva e corrigir eventuais pontos isolados.</p>
+          </div>
+          <div class="status-card" data-status="warn" style="box-shadow:none;">
+            <strong>Amarelo · 51% a 75% (Grupo 2 — Atenção)</strong>
+            <p style="font-size:0.875rem;color:var(--on-surface-variant);">Risco moderado. Priorizar execução do plano 5W2H de curto prazo (7 a 15 dias) antes de vistoria oficial.</p>
+          </div>
+          <div class="status-card" data-status="alert" style="box-shadow:none;">
+            <strong>Vermelho · ≤ 50% (Grupo 3 — Crítico)</strong>
+            <p style="font-size:0.875rem;color:var(--on-surface-variant);">Risco sanitário elevado. Exige intervenção imediata em 24h nos itens críticos (validade, temperatura, pragas, higiene de mãos).</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSobreView() {
+      return `
+        <div style="display:flex;align-items:center;gap:var(--space-sm);">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="navigateTo('mais')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Voltar
+          </button>
+          <h1 class="title-section">Sobre o App Maleta Lite</h1>
+        </div>
+
+        <section class="card" style="display:grid;gap:var(--space-md);">
+          <h2 class="title-card">Maleta da Consultora de Alimentos</h2>
+          <p class="lede">
+            Ferramenta de campo desenvolvida para nutricionistas, engenheiras de alimentos, médicas veterinárias e consultoras de Boas Práticas conduzirem vistorias técnicas diretamente no celular e gerarem o Plano de Ação 5W2H e o relatório na hora.
+          </p>
+          <hr class="divider">
+          <div style="display:grid;gap:var(--space-xs);font-size:0.875rem;color:var(--on-surface-variant);">
+            <strong>Referências normativas utilizadas:</strong>
+            <span>• ANVISA RDC nº 216, de 15 de setembro de 2004 (Regulamento Técnico de Boas Práticas para Serviços de Alimentação).</span>
+            <span>• Portaria CVS nº 3/2026 (DOE-SP 06/07/2026), com vigência adiada para 01/02/2027 pela Portaria CVS nº 9/2026 — Estado de São Paulo (até 31/01/2027 vigora a Portaria CVS 5/2013).</span>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ============================================================
+       HANDLERS INTERATIVOS (TODOS HOISTED VIA function)
+       ============================================================ */
+    async function handleCreateClientAndVisit(event) {
+      event.preventDefault();
+      const nomeEl = document.getElementById(`new-client-name`);
+      const segEl = document.getElementById(`new-client-segment`);
+      const cityEl = document.getElementById(`new-client-city`);
+      const respEl = document.getElementById(`new-client-resp`);
+      const dateEl = document.getElementById(`new-visit-date`);
+      const typeEl = document.getElementById(`new-visit-type`);
+      const msgEl = document.getElementById(`novo-cliente-msg`);
+
+      const nome = nomeEl ? nomeEl.value.trim() : ``;
+      if (!nome) {
+        if (msgEl) msgEl.textContent = `Informe o nome do estabelecimento.`;
+        return;
+      }
+
+      const clientId = generateId(`cli`);
+      appState.clients.push({
+        id: clientId,
+        nome: nome,
+        segmento: segEl ? segEl.value : `Restaurante`,
+        cidade: cityEl ? cityEl.value.trim() : ``,
+        responsavel: respEl ? respEl.value.trim() : ``,
+        createdAt: new Date().toISOString()
+      });
+
+      const visitId = generateId(`vis`);
+      appState.visits.push({
+        id: visitId,
+        clientId: clientId,
+        data: dateEl && dateEl.value ? dateEl.value : getTodayIso(),
+        tipo: typeEl ? typeEl.value : `Diagnóstico inicial`,
+        status: `aberta`,
+        answers: {},
+        actions: {},
+        notes: ``,
+        updatedAt: new Date().toISOString()
+      });
+
+      activeVisitId = visitId;
+      activeVisitSubtab = `checklist`;
+      activeBlockFilter = `all`;
+      await saveState();
+      navigateTo(`visita`, visitId);
+    }
+
+    async function handleStartVisitExisting(event) {
+      event.preventDefault();
+      const selEl = document.getElementById(`existing-client-select`);
+      const typeEl = document.getElementById(`existing-visit-type`);
+      if (!selEl || !selEl.value) return;
+
+      const visitId = generateId(`vis`);
+      appState.visits.push({
+        id: visitId,
+        clientId: selEl.value,
+        data: getTodayIso(),
+        tipo: typeEl ? typeEl.value : `Acompanhamento mensal`,
+        status: `aberta`,
+        answers: {},
+        actions: {},
+        notes: ``,
+        updatedAt: new Date().toISOString()
+      });
+
+      activeVisitId = visitId;
+      activeVisitSubtab = `checklist`;
+      activeBlockFilter = `all`;
+      await saveState();
+      navigateTo(`visita`, visitId);
+    }
+
+    async function startQuickVisitForClient(clientId) {
+      const visitId = generateId(`vis`);
+      appState.visits.push({
+        id: visitId,
+        clientId: clientId,
+        data: getTodayIso(),
+        tipo: `Acompanhamento mensal`,
+        status: `aberta`,
+        answers: {},
+        actions: {},
+        notes: ``,
+        updatedAt: new Date().toISOString()
+      });
+      activeVisitId = visitId;
+      activeVisitSubtab = `checklist`;
+      activeBlockFilter = `all`;
+      await saveState();
+      navigateTo(`visita`, visitId);
+    }
+
+    async function setChecklistAnswer(visitId, itemId, value) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      if (visit.answers[itemId] === value) {
+        delete visit.answers[itemId];
+      } else {
+        visit.answers[itemId] = value;
+      }
+      visit.updatedAt = new Date().toISOString();
+      await saveState();
+      renderApp();
+    }
+
+    async function updateNcField(visitId, itemId, field, value) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      if (!visit.actions) visit.actions = {};
+      if (!visit.actions[itemId]) visit.actions[itemId] = {};
+      visit.actions[itemId][field] = value;
+      visit.updatedAt = new Date().toISOString();
+      await saveState();
+    }
+
+    async function updateVisitNotes(visitId, value) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      visit.notes = value;
+      visit.updatedAt = new Date().toISOString();
+      await saveState();
+    }
+
+    async function finalizeAndOpenReport(visitId) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      visit.status = `concluida`;
+      visit.updatedAt = new Date().toISOString();
+      await saveState();
+      navigateTo(`relatorio`, visitId);
+    }
+
+    function setVisitSubtab(tab) {
+      activeVisitSubtab = tab;
+      renderApp();
+    }
+
+    function setBlockFilter(filter) {
+      activeBlockFilter = filter;
+      renderApp();
+    }
+
+    function setClientSearch(val) {
+      clientSearchQuery = val;
+      renderApp();
+      const input = document.getElementById(`client-search`);
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
+
+    function setClientSegment(seg) {
+      clientSegmentFilter = seg;
+      renderApp();
+    }
+
+    function setVisitStatusFilter(status) {
+      visitStatusFilter = status;
+      renderApp();
+    }
+
+    async function deleteClientInline(clientId, btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar exclusão`;
+        return;
+      }
+      appState.clients = appState.clients.filter(c => c.id !== clientId);
+      appState.visits = appState.visits.filter(v => v.clientId !== clientId);
+      inlineBanner = { tone: `ok`, text: `Estabelecimento e visitas vinculadas removidos.` };
+      await saveState();
+      renderApp();
+    }
+
+    async function deleteVisitInline(visitId, btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar exclusão`;
+        return;
+      }
+      appState.visits = appState.visits.filter(v => v.id !== visitId);
+      inlineBanner = { tone: `ok`, text: `Visita removida com sucesso.` };
+      await saveState();
+      renderApp();
+    }
+
+    /* ---------- SIMULADO CVS 3/2026 ---------- */
+    async function setSimuladoAnswer(itemId, value) {
+      if (!appState.simulado.answers) appState.simulado.answers = {};
+      if (appState.simulado.answers[itemId] === value) {
+        delete appState.simulado.answers[itemId];
+      } else {
+        appState.simulado.answers[itemId] = value;
+      }
+      appState.simulado.updatedAt = new Date().toISOString();
+      await saveState();
+      renderApp();
+    }
+
+    async function updateSimuladoClient(val) {
+      appState.simulado.clientName = val;
+      await saveState();
+    }
+
+    async function resetSimulado(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Toque novamente para limpar`;
+        return;
+      }
+      appState.simulado.answers = {};
+      inlineBanner = { tone: `ok`, text: `Simulado CVS 3/2026 zerado para nova avaliação.` };
+      await saveState();
+      renderApp();
+    }
+
+    function exportSimuladoTxt() {
+      const answers = appState.simulado.answers || {};
+      const lines = [
+        `SIMULADO DE ADEQUAÇÃO — PORTARIA CVS 3/2026 (SÃO PAULO)`,
+        `Estabelecimento: ${appState.simulado.clientName || `Não informado`}`,
+        `Vigência da Portaria CVS 3/2026: 01/02/2027 (Portaria CVS 9/2026)`,
+        `----------------------------------------------------------`,
+        ``
+      ];
+      CVS_SIMULADO_ITENS.forEach((item, idx) => {
+        const st = answers[item.id] || `Não avaliado`;
+        lines.push(`${idx + 1}. [${st.toUpperCase()}] ${item.eixo}: ${item.titulo}`);
+      });
+      triggerSafeDownload(lines.join(`\n`), `text/plain`, `simulado-cvs-3-2026.txt`);
+    }
+
+    /* ---------- PERFIL ---------- */
+    async function handleSaveProfile(event) {
+      event.preventDefault();
+      const nome = document.getElementById(`prof-nome`);
+      const crn = document.getElementById(`prof-crn`);
+      const esp = document.getElementById(`prof-esp`);
+      const tel = document.getElementById(`prof-tel`);
+      const email = document.getElementById(`prof-email`);
+      const initials = document.getElementById(`prof-initials`);
+
+      appState.profile.nome = nome ? nome.value.trim() : ``;
+      appState.profile.crn = crn ? crn.value.trim() : ``;
+      appState.profile.especialidade = esp ? esp.value.trim() : ``;
+      appState.profile.telefone = tel ? tel.value.trim() : ``;
+      appState.profile.email = email ? email.value.trim() : ``;
+      appState.profile.logoInitials = initials ? initials.value.trim().toUpperCase() : ``;
+
+      inlineBanner = { tone: `ok`, text: `Perfil profissional salvo! Ele já aparece nos relatórios.` };
+      await saveState();
+      renderApp();
+    }
+
+    function previewProfileLogoField(field, val) {
+      appState.profile[field] = val;
+    }
+
+    async function setProfileLogoSymbol(sym) {
+      appState.profile.logoSymbol = sym;
+      appState.profile.logoCustomSvg = ``;
+      await saveState();
+      renderApp();
+    }
+
+    async function setProfileLogoColor(colorKey) {
+      appState.profile.logoColor = colorKey;
+      await saveState();
+      renderApp();
+    }
+
+    function handleSvgLogoUpload(input) {
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith(`.svg`) && file.type !== `image/svg+xml`) {
+        inlineBanner = { tone: `warn`, text: `Para garantir compatibilidade no relatório, importe apenas arquivo vetorial (.SVG) ou use o gerador de emblema.` };
+        renderApp();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        const raw = String(e.target && e.target.result ? e.target.result : ``);
+        if (raw.includes(`<svg`) && !raw.toLowerCase().includes(`<scr` + `ipt`)) {
+          appState.profile.logoCustomSvg = raw.slice(0, 12000);
+          inlineBanner = { tone: `ok`, text: `Logo SVG importado com sucesso.` };
+          await saveState();
+          renderApp();
+        } else {
+          inlineBanner = { tone: `alert`, text: `Arquivo SVG inválido ou não suportado.` };
+          renderApp();
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function clearCustomSvgLogo() {
+      appState.profile.logoCustomSvg = ``;
+      await saveState();
+      renderApp();
+    }
+
+    /* ---------- PRO ROI SLIDERS (DEDICATED HANDLERS) ---------- */
+    function syncRoiClientsSlider(val) {
+      roiClients = Number(val) || 1;
+      const lbl = document.getElementById(`roi-clients-val`);
+      const rev = document.getElementById(`roi-revenue-display`);
+      const hrs = document.getElementById(`roi-hours-display`);
+      if (lbl) lbl.textContent = String(roiClients);
+      if (rev) rev.textContent = `R$ ${(roiClients * roiTicket).toLocaleString(`pt-BR`)}`;
+      if (hrs) hrs.innerHTML = `Economia estimada de <strong>${roiClients * 3} horas/mês</strong> digitando relatórios e controlando prazos.`;
+    }
+
+    function syncRoiTicketInput(val) {
+      const parsed = Number(val);
+      roiTicket = parsed > 0 ? parsed : 300;
+      const rev = document.getElementById(`roi-revenue-display`);
+      if (rev) rev.textContent = `R$ ${(roiClients * roiTicket).toLocaleString(`pt-BR`)}`;
+    }
+
+    function setProPreviewTab(tab) {
+      proPreviewTab = tab;
+      renderApp();
+    }
+
+    async function requestProAccess() {
+      appState.proInterestRequested = true;
+      inlineBanner = { tone: `ok`, text: `Interesse no plano Consultora PRO registrado!` };
+      await saveState();
+      renderApp();
+    }
+
+    /* ---------- EXPORTAÇÕES & BACKUP ---------- */
+    function triggerSafeDownload(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        inlineBanner = { tone: `ok`, text: `Arquivo ${filename} preparado para download.` };
+        renderApp();
+      } else {
+        const blob = new Blob([content], { type: `${contentType};charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function exportReportTxt(visitId) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      const client = appState.clients.find(c => c.id === visit.clientId);
+      const stats = computeVisitStats(visit);
+      const actions = getNcActionsForVisit(visit);
+      const prof = appState.profile;
+
+      const lines = [
+        `RELATÓRIO TÉCNICO DE VISITA · RDC 216/2004`,
+        `Consultora: ${prof.nome || `Não informada`} ${prof.crn ? `(${prof.crn})` : ``}`,
+        `Estabelecimento: ${client ? client.nome : `Estabelecimento`}`,
+        `Segmento: ${client ? client.segmento : ``} | Data: ${formatDateBr(visit.data)}`,
+        `----------------------------------------------------------`,
+        `Conformidade Geral: ${stats.pct !== null ? `${stats.pct}%` : `—`} | ${stats.semaforoLabel}`,
+        `Resumo: ${stats.c} Conformes | ${stats.nc} Não Conformes | ${stats.na} Não Aplicáveis`,
+        ``,
+        `PLANO DE AÇÃO 5W2H:`
+      ];
+
+      if (actions.length === 0) {
+        lines.push(`Nenhuma não conformidade registrada.`);
+      } else {
+        actions.forEach((a, i) => {
+          lines.push(``);
+          lines.push(`${i + 1}. [Item ${a.itemId}] ${a.what}`);
+          if (a.observacao) lines.push(`   Achado: ${a.observacao}`);
+          lines.push(`   Por quê: ${a.why}`);
+          lines.push(`   Onde: ${a.where} | Quem: ${a.who} | Prazo: ${a.when}`);
+          lines.push(`   Como: ${a.how} | Custo: ${a.howMuch}`);
+        });
+      }
+
+      if (visit.notes) {
+        lines.push(``);
+        lines.push(`CONSIDERAÇÕES FINAIS:`);
+        lines.push(visit.notes);
+      }
+
+      triggerSafeDownload(lines.join(`\n`), `text/plain`, `relatorio-rdc216-${formatDateBr(visit.data).replace(/\//g, `-`)}.txt`);
+    }
+
+    function export5W2HCsv(visitId) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      const actions = getNcActionsForVisit(visit);
+      const esc = (s) => `"${String(s || ``).replace(/"/g, `""`)}"`;
+      const rows = [
+        [`Item`, `Bloco`, `Achado`, `O que (What)`, `Por que (Why)`, `Onde (Where)`, `Quem (Who)`, `Quando (When)`, `Como (How)`, `Quanto (How much)`].map(esc).join(`,`)
+      ];
+      actions.forEach(a => {
+        rows.push([a.itemId, a.blockTitulo, a.observacao, a.what, a.why, a.where, a.who, a.when, a.how, a.howMuch].map(esc).join(`,`));
+      });
+      triggerSafeDownload(rows.join(`\n`), `text/csv`, `plano-5w2h-rdc216.csv`);
+    }
+
+    async function copyReportWhatsapp(visitId) {
+      const visit = appState.visits.find(v => v.id === visitId);
+      if (!visit) return;
+      const client = appState.clients.find(c => c.id === visit.clientId);
+      const stats = computeVisitStats(visit);
+      const actions = getNcActionsForVisit(visit);
+      const summary = `*Relatório RDC 216 — ${client ? client.nome : `Estabelecimento`}*\nData: ${formatDateBr(visit.data)}\nConformidade: ${stats.pct !== null ? `${stats.pct}%` : `—`} (${stats.semaforoLabel})\nC: ${stats.c} | NC: ${stats.nc} | NA: ${stats.na}\nPendências no 5W2H: ${actions.length} ação(ões) prioritária(s).`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(summary);
+          inlineBanner = { tone: `ok`, text: `Resumo copiado para a área de transferência!` };
+        } else {
+          inlineBanner = { tone: `warn`, text: `Use "Baixar .TXT" ou "Imprimir / Salvar PDF" neste navegador.` };
+        }
+      } catch (e) {
+        inlineBanner = { tone: `warn`, text: `Use "Baixar .TXT" ou "Imprimir / Salvar PDF" neste navegador.` };
+      }
+      renderApp();
+    }
+
+    function exportBackupJson() {
+      triggerSafeDownload(JSON.stringify(appState, null, 2), `text/plain`, `backup-maleta-lite.json`);
+    }
+
+    async function clearAllAppData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpeza total`;
+        return;
+      }
+      appState = cloneData(DEFAULT_STATE);
+      activeVisitId = null;
+      inlineBanner = { tone: `ok`, text: `Todos os dados locais foram zerados.` };
+      await saveState();
+      navigateTo(`inicio`);
+    }
+
+    async function loadDemoData() {
+      const c1 = generateId(`cli`);
+      const c2 = generateId(`cli`);
+      const v1 = generateId(`vis`);
+      const v2 = generateId(`vis`);
+
+      if (!appState.profile.nome) {
+        appState.profile.nome = `Dra. Camila Ferreira`;
+        appState.profile.crn = `CRN-3 38490`;
+        appState.profile.telefone = `(11) 98412-0033`;
+      }
+
+      appState.clients = [
+        {
+          id: c1,
+          nome: `Padaria & Confeitaria Trigo Bom`,
+          segmento: `Padaria e Confeitaria`,
+          cidade: `São Paulo / SP`,
+          responsavel: `Marcos Almeida`,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: c2,
+          nome: `Restaurante Tempero da Casa`,
+          segmento: `Restaurante`,
+          cidade: `Campinas / SP`,
+          responsavel: `Juliana Costa`,
+          createdAt: new Date().toISOString()
+        }
+      ];
+
+      appState.visits = [
+        {
+          id: v1,
+          clientId: c1,
+          data: getTodayIso(),
+          tipo: `Diagnóstico inicial`,
+          status: `concluida`,
+          answers: {
+            '1.1': `C`, '1.2': `NC`, '1.3': `C`, '1.4': `C`,
+            '2.1': `C`, '2.2': `C`, '2.3': `NC`, '2.4': `C`,
+            '3.1': `C`, '3.2': `NC`, '3.3': `C`, '3.4': `C`,
+            '4.1': `C`, '4.2': `C`, '4.3': `C`, '4.4': `NC`,
+            '5.1': `C`, '5.2': `C`, '5.3': `C`, '5.4': `NC`,
+            '6.1': `C`, '6.2': `C`, '6.3': `C`, '6.4': `NA`,
+            '7.1': `C`, '7.2': `C`, '7.3': `C`, '7.4': `C`,
+            '8.1': `NC`, '8.2': `NC`, '8.3': `C`, '8.4': `C`
+          },
+          actions: {
+            '1.2': { observacao: `Janela lateral da confeitaria com tela rasgada.` },
+            '2.3': { observacao: `Encontrado pano de tecido sobre bancada de recheios.` },
+            '5.4': { observacao: `Bisnagas de cobertura abertas sem etiqueta de validade secundária.` }
+          },
+          notes: `Equipe receptiva e engajada. Priorizar implantação imediata de etiquetas de fracionados e retirada de panos de tecido; retorno agendado em 15 dias.`,
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: v2,
+          clientId: c2,
+          data: getTodayIso(),
+          tipo: `Acompanhamento mensal`,
+          status: `aberta`,
+          answers: {
+            '1.1': `C`, '1.2': `C`, '1.3': `C`, '1.4': `C`,
+            '2.1': `C`, '2.2': `C`, '2.3': `C`, '2.4': `C`,
+            '3.1': `C`, '3.2': `C`
+          },
+          actions: {},
+          notes: ``,
+          updatedAt: new Date().toISOString()
+        }
+      ];
+
+      inlineBanner = { tone: `ok`, text: `Exemplo demonstrativo carregado! Explore as visitas, o relatório e o plano 5W2H.` };
+      await saveState();
+      renderApp();
+    }
+
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
+    async function initApp() {
+      await loadState();
+      const hash = (window.location.hash || ``).replace(/^#/, ``);
+      if (hash && [`inicio`, `clientes`, `visitas`, `pro`, `mais`, `perfil`, `simulado`, `novocliente/visita`, `guia-rdc216`, `sobre`].includes(hash)) {
+        currentRoute = hash;
+      }
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
